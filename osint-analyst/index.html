@@ -395,7 +395,7 @@
             <label class="opt"><input type="radio" name="format" value="recorded"><span>קורס מצולם<small>אותו מחיר, אותו תוכן. קישור להקלטות נשלח למייל אחרי ההרשמה והתשלום.</small></span></label>
           </div>
         </div>
-        <label class="check" for="terms"><input id="terms" type="checkbox" required><span>אני מאשר/ת שההרשמה כפופה למבחן כניסה, ושמי שלא יתקבל לקורס יקבל החזר מלא של התשלום.</span></label>
+        <label class="check" for="terms"><input id="terms" type="checkbox" required><span>אני מאשר/ת שההרשמה כפופה למבחן כניסה, ושמי שלא יתקבל לקורס יקבל החזר מלא של התשלום. קראתי ואני מסכים/ה ל<a href="../terms/" target="_blank" rel="noopener" style="color:var(--gold-light); font-weight:700;">תנאי השימוש</a>.</span></label>
         <div class="price-line"><span>סה״כ לתשלום<small>4,000 ₪ ועוד מע״מ</small></span><b>4,720 ₪</b></div>
         <button type="submit" class="btn" id="payBtn">מעבר לתשלום מאובטח ←</button>
         <p class="small">הפרטים ישמשו לצורך ההרשמה והקשר בלבד. התשלום נעשה באתר קארדקום המאובטח.</p>
@@ -435,6 +435,11 @@
 <footer>
   <p>בית שמאי®, בית הספר לפרקטיקה שמאית &nbsp;|&nbsp; <a href="mailto:office@betshamay.co.il">office@betshamay.co.il</a> &nbsp;|&nbsp; <a href="https://wa.me/972523728828">וואטסאפ 052-3728828</a> &nbsp;|&nbsp; <a href="../">לאתר הראשי</a></p>
   <p class="d">הקורס אינו מהווה תואר אקדמי, רישיון או דרגה. כל הזכויות שמורות לבית שמאי®.</p>
+  <div class="ip-note" style="margin:22px auto 0; max-width:780px; border-top:4px solid #c8962a; padding-top:16px; color:#f3f4f6; font-size:14px; line-height:1.75;">
+    <p style="color:#e8b84b; font-weight:800; font-size:16px; margin-bottom:8px;">© קניין רוחני (IP) מוגן</p>
+    <p style="font-weight:600;">© כל זכויות היוצרים והקניין הרוחני (IP) באתר זה, בתכניו, בתוכניות הלימוד, במבנה, בלוגיקה ובדרך פעולתם, ככל שהם מוגנים בדין, שמורות לחיים אטקין ו/או לבית שמאי®. העתקה, שיבוט, חיקוי או גזירה שלהם ללא הרשאה בכתב עשויים להוות נטילה שלא כדין והפרת זכויות קניין רוחני, וניתן לנקוט בגינם הליכים לפי הדין. השימוש באתר מהווה הכרה בזכויות אלה.</p>
+    <p style="margin-top:8px;"><a href="../terms/" style="color:#fff; font-weight:700; text-decoration:underline;">תנאי שימוש</a></p>
+  </div>
 </footer>
 
 <script>
@@ -488,7 +493,7 @@
     if (!v.full_name || !v.phone || !v.email || !v.role_title || !v.organization) return fail('יש למלא את כל שדות החובה.');
     if (!/^\S+@\S+\.\S+$/.test(v.email)) return fail('כתובת האימייל אינה תקינה.');
     if (v.phone.replace(/\D/g, '').length < 9) return fail('מספר הטלפון אינו תקין.');
-    if (!$('terms').checked) return fail('יש לאשר את תנאי הקבלה וההחזר.');
+    if (!$('terms').checked) return fail('יש לאשר את תנאי הקבלה, ההחזר ותנאי השימוש.');
 
     var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : null;
     if (!id) return fail('הדפדפן אינו נתמך. אפשר להירשם בוואטסאפ: <a class="wa" href="https://wa.me/972523728828">052-3728828</a>.');
