@@ -153,6 +153,13 @@
       <div class="hp" aria-hidden="true"><label for="website">אל תמלאו שדה זה</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="row"><label for="full_name">שם מלא *</label><input id="full_name" type="text" required autocomplete="name" maxlength="120"></div>
       <div class="row"><label for="id_number">מספר תעודת זהות *</label><input id="id_number" type="text" inputmode="numeric" required autocomplete="off" maxlength="9" class="ltr" placeholder="9 ספרות"></div>
+      <div class="row">
+        <label id="genderLabel">מין (לניסוח תעודת החבר) *</label>
+        <div class="opts" style="grid-template-columns:1fr 1fr" role="radiogroup" aria-labelledby="genderLabel">
+          <label class="opt"><input type="radio" name="gender" value="m"><span>זכר</span></label>
+          <label class="opt"><input type="radio" name="gender" value="f"><span>נקבה</span></label>
+        </div>
+      </div>
       <div class="row"><label for="phone">נייד *</label><input id="phone" type="tel" required autocomplete="tel" maxlength="30" class="ltr" placeholder="05X-XXXXXXX"></div>
       <div class="row"><label for="email">אימייל *</label><input id="email" type="email" required autocomplete="email" maxlength="160" class="ltr" placeholder="name@example.com"></div>
       <div class="row" id="vdaRow" hidden>
@@ -263,7 +270,7 @@
     d.appendChild(box); $('register').hidden = false; $('plansSection').hidden = true; $('register').scrollIntoView();
   }
 
-  var FIELD_ERR = { name: 'יש להזין שם מלא.', id: 'מספר תעודת הזהות אינו תקין.', phone: 'יש להזין מספר נייד תקין.', email: 'כתובת האימייל אינה תקינה.', terms: 'יש לאשר את תנאי השימוש ומדיניות הפרטיות.', vda: 'יש לבחור לאיזה כלי VDA המנוי.' };
+  var FIELD_ERR = { name: 'יש להזין שם מלא.', id: 'מספר תעודת הזהות אינו תקין.', phone: 'יש להזין מספר נייד תקין.', email: 'כתובת האימייל אינה תקינה.', terms: 'יש לאשר את תנאי השימוש ומדיניות הפרטיות.', vda: 'יש לבחור לאיזה כלי VDA המנוי.', gender: 'יש לבחור מין, לניסוח תעודת החבר.' };
   var contact = ' אפשר לפנות אלינו בוואטסאפ 052-3728828 או למייל office@betshamay.co.il.';
 
   // חזרה מדף התשלום
@@ -293,10 +300,11 @@
     function reset(msg) { err.textContent = msg; err.hidden = false; btn.disabled = false; btn.textContent = label; err.scrollIntoView({ block: 'center' }); }
     if (!current) return reset('יש לבחור מסלול.');
     if (!$('terms').checked) return reset(FIELD_ERR.terms);
-    var pay = document.querySelector('input[name=pay]:checked'), vda = document.querySelector('input[name=vda]:checked');
+    var pay = document.querySelector('input[name=pay]:checked'), vda = document.querySelector('input[name=vda]:checked'), gen = document.querySelector('input[name=gender]:checked');
+    if (!gen) return reset(FIELD_ERR.gender);
     btn.disabled = true; btn.textContent = 'שולח...';
     api('/api/membership/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-      plan_id: current.id, full_name: $('full_name').value, id_number: $('id_number').value, phone: $('phone').value, email: $('email').value,
+      plan_id: current.id, full_name: $('full_name').value, id_number: $('id_number').value, phone: $('phone').value, email: $('email').value, gender: gen.value,
       accepted_terms: true, vda_choice: vda ? vda.value : null, pay_method: pay ? pay.value : 'card', website: $('website').value }) }).then(function (res) {
       if (!res.ok) return reset(res.j.error === 'invalid_field' ? (FIELD_ERR[res.j.field] || 'אחד הפרטים אינו תקין.') : ('ההזמנה לא הושלמה.' + contact));
       var j = res.j;
