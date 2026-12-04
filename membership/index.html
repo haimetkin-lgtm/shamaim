@@ -225,12 +225,14 @@
     plans.forEach(function (p) {
       var c = el('div', 'plan' + (p.highlight ? ' hl' : ''));
       if (p.highlight) c.appendChild(el('span', 'tag', 'הכי משתלם'));
-      if (p.image_url && /^https:\/\//.test(p.image_url)) { var im = el('img', 'pimg'); im.src = p.image_url; im.alt = p.name; im.loading = 'lazy'; c.appendChild(im); }
+      var im = null;
+      if (p.image_url && /^https:\/\//.test(p.image_url)) { im = el('img', 'pimg'); im.src = p.image_url; im.alt = p.name; im.loading = 'lazy'; if (p.image_position !== 'bottom') { c.appendChild(im); im = null; } }
       c.appendChild(el('h3', null, p.name));
       c.appendChild(el('p', 'tl', p.tagline));
       var pr = el('div', 'price', p.price_nis.toLocaleString('he-IL') + ' ₪'); pr.appendChild(el('small', null, 'כולל מע״מ, ל-12 חודשים')); c.appendChild(pr);
       var ul = el('ul'); (p.benefits || []).forEach(function (b) { ul.appendChild(el('li', null, b)); }); c.appendChild(ul);
-      var b = el('button', 'btn', 'הצטרפות למסלול'); b.type = 'button'; b.onclick = function () { choose(p); }; c.appendChild(b);
+      var b = el('button', 'btn', 'הצטרפות למסלול');
+      if (im) { im.style.marginTop = 'auto'; b.style.marginTop = '0'; c.appendChild(im); } b.type = 'button'; b.onclick = function () { choose(p); }; c.appendChild(b);
       box.appendChild(c);
     });
     injectOffers();
