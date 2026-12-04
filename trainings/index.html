@@ -236,9 +236,9 @@
 
   function fact(big, small) { var f = el('div', 'fact', big); f.appendChild(el('small', null, small)); return f; }
 
-  // שיתוף: הקישור שמשותף הוא עמוד השיתוף בשרת (insure.co.il/t/...), כדי שבוואטסאפ, פייסבוק ולינקדין תופיע מודעת ההשתלמות עצמה
+  // שיתוף: הקישור שמשותף הוא עמוד השיתוף בשרת (insure.co.il/s/...), כדי שבוואטסאפ, פייסבוק ולינקדין תופיע מודעת ההשתלמות עצמה
   function renderShare(t) {
-    var url = 'https://www.insure.co.il/t/' + encodeURIComponent(t.slug);
+    var url = 'https://www.insure.co.il/s/' + encodeURIComponent(t.slug);
     var title = t.title, row = $('shareRow'), note = $('shareNote'), enc = encodeURIComponent;
     row.textContent = ''; note.textContent = '';
     function link(cls, label, href) { var a = el('a', 'sh ' + cls, label); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; row.appendChild(a); }
@@ -252,7 +252,6 @@
     link('li', 'לינקדין', 'https://www.linkedin.com/sharing/share-offsite/?url=' + enc(url));
     link('tg', 'טלגרם', 'https://t.me/share/url?url=' + enc(url) + '&text=' + enc(title));
     link('x', 'X', 'https://twitter.com/intent/tweet?url=' + enc(url) + '&text=' + enc(title));
-    link('', 'אימייל', 'mailto:?subject=' + enc(title) + '&body=' + enc(title + '\n' + url));
     var cb = el('button', 'sh', 'העתקת קישור'); cb.type = 'button';
     cb.onclick = function () {
       function ok() { note.textContent = 'הקישור הועתק'; }
