@@ -89,6 +89,13 @@
   .hp { position: absolute; right: 0; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
   footer { background: var(--dark); color: #8a9e8b; padding: 36px 40px; text-align: center; font-size: 14px; }
   footer a { color: var(--gold-light); text-decoration: none; }
+  .share { margin-top: 22px; padding-top: 18px; border-top: 1px solid #d9e2da; }
+  .share h3 { font-size: 1.05rem; margin: 0 0 12px; color: var(--green-dark); }
+  .share-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sh { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 700; color: #fff; text-decoration: none; border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer; background: #4a5a4b; }
+  .sh:hover { filter: brightness(1.12); }
+  .sh.wa { background: #1faa52; } .sh.fb { background: #1877f2; } .sh.li { background: #0a66c2; } .sh.tg { background: #229ed9; } .sh.x { background: #111; } .sh.nat { background: var(--gold); }
+  .share-note { font-size: 13px; color: #4f6350; margin-top: 8px; min-height: 18px; }
   [hidden] { display: none !important; }
   @media (max-width: 640px) { section { padding: 44px 20px; } nav { padding: 8px 16px; } nav img { height: 46px; } nav .back { display: none; } .hero { padding: 48px 20px 42px; } form { padding: 22px 18px; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -123,6 +130,7 @@
       <div class="facts" id="dFacts"></div>
       <img id="dPoster" class="poster" alt="" hidden>
       <p class="desc" id="dDesc"></p>
+      <div class="share" id="shareBox" hidden><h3>שיתוף ההשתלמות</h3><div class="share-row" id="shareRow"></div><p class="share-note" id="shareNote" role="status"></p></div>
     </div>
   </div>
 </section>
@@ -228,6 +236,33 @@
 
   function fact(big, small) { var f = el('div', 'fact', big); f.appendChild(el('small', null, small)); return f; }
 
+  // שיתוף: הקישור שמשותף הוא עמוד השיתוף בשרת (insure.co.il/t/...), כדי שבוואטסאפ, פייסבוק ולינקדין תופיע מודעת ההשתלמות עצמה
+  function renderShare(t) {
+    var url = 'https://www.insure.co.il/t/' + encodeURIComponent(t.slug);
+    var title = t.title, row = $('shareRow'), note = $('shareNote'), enc = encodeURIComponent;
+    row.textContent = ''; note.textContent = '';
+    function link(cls, label, href) { var a = el('a', 'sh ' + cls, label); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; row.appendChild(a); }
+    if (navigator.share) {
+      var nb = el('button', 'sh nat', 'שיתוף מהמכשיר'); nb.type = 'button';
+      nb.onclick = function () { navigator.share({ title: title, text: title, url: url }).catch(function () {}); };
+      row.appendChild(nb);
+    }
+    link('wa', 'וואטסאפ', 'https://wa.me/?text=' + enc(title + '\n' + url));
+    link('fb', 'פייסבוק', 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url));
+    link('li', 'לינקדין', 'https://www.linkedin.com/sharing/share-offsite/?url=' + enc(url));
+    link('tg', 'טלגרם', 'https://t.me/share/url?url=' + enc(url) + '&text=' + enc(title));
+    link('x', 'X', 'https://twitter.com/intent/tweet?url=' + enc(url) + '&text=' + enc(title));
+    link('', 'אימייל', 'mailto:?subject=' + enc(title) + '&body=' + enc(title + '\n' + url));
+    var cb = el('button', 'sh', 'העתקת קישור'); cb.type = 'button';
+    cb.onclick = function () {
+      function ok() { note.textContent = 'הקישור הועתק'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function () { window.prompt('העתק את הקישור:', url); });
+      else window.prompt('העתק את הקישור:', url);
+    };
+    row.appendChild(cb);
+    $('shareBox').hidden = false;
+  }
+
   var recMode = false;
   function showDetail(t, inline) {
     current = t;
@@ -250,6 +285,7 @@
     }
     var p = $('dPoster'); if (safeHref(t.poster_url)) { p.src = t.poster_url; p.hidden = false; }
     $('dDesc').textContent = t.description || '';
+    renderShare(t);
     if (!recMode) injectEvents([t]);
 
     var closed = !recMode && (!t.registration_open || t.seats_left === 0);
