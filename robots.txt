@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /membership/card/
 
 Sitemap: https://betshamay.co.il/sitemap.xml
