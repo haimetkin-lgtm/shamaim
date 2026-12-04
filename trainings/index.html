@@ -151,6 +151,20 @@
   </div>
 </section>
 
+<section class="gray" id="moreSection" hidden>
+  <div class="container">
+    <h2>מפגשים נוספים</h2>
+    <div id="moreList" class="cards"></div>
+  </div>
+</section>
+
+<section id="recSection" hidden>
+  <div class="container">
+    <h2>השתלמויות שהתקיימו: הקלטות לרכישה</h2>
+    <div id="recList" class="cards"></div>
+  </div>
+</section>
+
 <footer>
   <p>בית שמאי®, בית הספר לפרקטיקה שמאית &nbsp;|&nbsp; <a href="mailto:office@betshamay.co.il">office@betshamay.co.il</a> &nbsp;|&nbsp; <a href="https://wa.me/972523728828">וואטסאפ 052-3728828</a> &nbsp;|&nbsp; <a href="../">לאתר הראשי</a></p>
   <div class="ip-note" style="margin:22px auto 0; max-width:780px; border-top:4px solid #c8962a; padding-top:16px; color:#f3f4f6; font-size:14px; line-height:1.75;">
@@ -195,8 +209,8 @@
     document.head.appendChild(s);
   }
 
-  function renderList(trainings) {
-    var box = $('list'); box.textContent = '';
+  function renderList(trainings, box, recordings) {
+    box = box || $('list'); box.textContent = '';
     if (!trainings.length) { box.appendChild(el('div', 'empty', 'כרגע אין מפגשים פתוחים להרשמה. מפגשים חדשים יפורסמו כאן.')); return; }
     trainings.forEach(function (t) {
       var a = el('a', 'card'); a.href = '?t=' + encodeURIComponent(t.slug);
@@ -206,34 +220,46 @@
       b.appendChild(el('h3', null, t.title));
       b.appendChild(el('div', 'm', when(t.starts_at)));
       b.appendChild(el('div', 'm', t.mode === 'online' ? 'מקוון, Google Meet' : (t.location || '')));
-      b.appendChild(el('div', 'p', priceText(t) + (t.is_paid && t.free_for_members ? ' | חינם לחברים' : '')));
+      b.appendChild(el('div', 'p', recordings ? 'הקלטה: ' + t.recording_price_nis + ' ₪ כולל מע״מ' : priceText(t) + (t.is_paid && t.free_for_members ? ' | חינם לחברים' : '')));
       a.appendChild(b); box.appendChild(a);
     });
   }
 
   function fact(big, small) { var f = el('div', 'fact', big); f.appendChild(el('small', null, small)); return f; }
 
-  function showDetail(t) {
+  var recMode = false;
+  function showDetail(t, inline) {
     current = t;
+    recMode = !!t.recording_available && (t.ends_at ? new Date(t.ends_at) : new Date(new Date(t.starts_at).getTime() + 2 * 3600 * 1000)).getTime() <= Date.now();
+    var pastNoRec = !recMode && new Date(t.starts_at).getTime() <= Date.now();
+    if (pastNoRec) { notice('ההשתלמות הסתיימה.', false); $('listSection').hidden = false; loadList(); return; }
     document.title = t.title + ' | בית שמאי®';
     $('listSection').hidden = true; $('detailSection').hidden = false; $('register').hidden = false;
+    var back = document.querySelector('#detailSection p a'); if (back) back.parentNode.hidden = !!inline;
     $('dTitle').textContent = t.title;
     var facts = $('dFacts'); facts.textContent = '';
-    facts.appendChild(fact(when(t.starts_at), KINDS[t.kind] || ''));
-    facts.appendChild(fact(t.mode === 'online' ? 'מקוון ב-Google Meet' : (t.location || 'יפורסם בהמשך'), 'אופן המפגש'));
-    facts.appendChild(fact(priceText(t) + (t.is_paid ? ' כולל מע״מ' : ''), t.is_paid && t.free_for_members ? 'חינם לחברי בית שמאי' : 'עלות'));
-    if (t.seats_left != null) facts.appendChild(fact(String(t.seats_left), 'מקומות פנויים'));
+    facts.appendChild(fact(when(t.starts_at), recMode ? 'השתלמות שהתקיימה' : (KINDS[t.kind] || '')));
+    if (recMode) {
+      facts.appendChild(fact('הקלטה', 'הקישור נשלח למייל אחרי התשלום'));
+      facts.appendChild(fact(t.recording_price_nis + ' ₪ כולל מע״מ', 'מחיר ההקלטה'));
+    } else {
+      facts.appendChild(fact(t.mode === 'online' ? 'מקוון ב-Google Meet' : (t.location || 'יפורסם בהמשך'), 'אופן המפגש'));
+      facts.appendChild(fact(priceText(t) + (t.is_paid ? ' כולל מע״מ' : ''), t.is_paid && t.free_for_members ? 'חינם לחברי בית שמאי' : 'עלות'));
+      if (t.seats_left != null) facts.appendChild(fact(String(t.seats_left), 'מקומות פנויים'));
+    }
     var p = $('dPoster'); if (safeHref(t.poster_url)) { p.src = t.poster_url; p.hidden = false; }
     $('dDesc').textContent = t.description || '';
-    injectEvents([t]);
+    if (!recMode) injectEvents([t]);
 
-    var closed = !t.registration_open || t.seats_left === 0;
+    var closed = !recMode && (!t.registration_open || t.seats_left === 0);
     if (closed) { $('regForm').hidden = true; $('register').hidden = true; notice(t.seats_left === 0 ? 'ההשתלמות מלאה.' : 'ההרשמה להשתלמות זו סגורה.', false); return; }
 
-    $('priceLine').hidden = !t.is_paid; $('priceVal').textContent = t.is_paid ? t.price_nis + ' ₪' : '';
-    $('submitBtn').textContent = t.is_paid ? 'הרשמה והמשך לתשלום ←' : 'הרשמה';
-    $('payRow').hidden = !t.is_paid || !(t.manual_methods && t.manual_methods.length);
-    $('memberNote').hidden = !(t.is_paid && t.free_for_members);
+    var paid = recMode || t.is_paid, price = recMode ? t.recording_price_nis : t.price_nis;
+    $('priceLine').hidden = !paid; $('priceVal').textContent = paid ? price + ' ₪' : '';
+    $('register').querySelector('h2').textContent = recMode ? 'רכישת ההקלטה' : 'הרשמה';
+    $('submitBtn').textContent = recMode ? 'רכישת ההקלטה והמשך לתשלום ←' : (t.is_paid ? 'הרשמה והמשך לתשלום ←' : 'הרשמה');
+    $('payRow').hidden = !paid || !(t.manual_methods && t.manual_methods.length);
+    $('memberNote').hidden = recMode || !(t.is_paid && t.free_for_members);
     var opts = $('payOpts'); opts.textContent = '';
     if (!$('payRow').hidden) {
       ['card'].concat(t.manual_methods || []).forEach(function (m, i) {
@@ -243,17 +269,17 @@
     }
   }
 
-  function showDone(lines, meet) {
+  function showDone(lines, meet, linkText) {
     $('regForm').hidden = true; var d = $('done'); d.hidden = false; d.textContent = '';
     var box = el('div', 'msg ok');
     lines.forEach(function (ln, i) { if (i) box.appendChild(document.createElement('br')); var b = el(i === 0 ? 'b' : 'span', null, ln); box.appendChild(b); });
     var href = safeHref(meet);
-    if (href) { box.appendChild(document.createElement('br')); var a = el('a', null, 'קישור למפגש ב-Google Meet'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; box.appendChild(a); }
+    if (href) { box.appendChild(document.createElement('br')); var a = el('a', null, linkText || 'קישור למפגש ב-Google Meet'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; box.appendChild(a); }
     d.appendChild(box); $('register').hidden = false; $('register').scrollIntoView();
   }
 
   var FIELD_ERR = { name: 'יש להזין שם מלא.', id: 'מספר תעודת הזהות אינו תקין.', phone: 'יש להזין מספר נייד תקין.', email: 'כתובת האימייל אינה תקינה.', terms: 'יש לאשר את תנאי השימוש ומדיניות הפרטיות.' };
-  var CODE_ERR = { already_registered: 'כבר נרשמת להשתלמות זו עם תעודת הזהות הזו.', closed: 'ההרשמה להשתלמות זו נסגרה.', full: 'ההשתלמות מלאה.', not_found: 'ההשתלמות לא נמצאה.' };
+  var CODE_ERR = { recording_unavailable: 'ההקלטה אינה זמינה כרגע.', already_registered: 'כבר נרשמת להשתלמות זו עם תעודת הזהות הזו.', closed: 'ההרשמה להשתלמות זו נסגרה.', full: 'ההשתלמות מלאה.', not_found: 'ההשתלמות לא נמצאה.' };
 
   // חזרה מדף התשלום
   function handleReturn(regId) {
@@ -263,7 +289,8 @@
     (function poll() {
       api('/api/trainings/registration/' + regId).then(function (res) {
         if (res.ok && res.j.status === 'confirmed') {
-          showDone(['התשלום התקבל וההרשמה אושרה, תודה!', 'אישור עם כל הפרטים נשלח למייל שלך.'], res.j.training && res.j.training.meet_url);
+          if (res.j.kind === 'recording') showDone(['התשלום התקבל, תודה!', 'הקישור להקלטה נשלח למייל שלך.', 'כ-24 שעות מעכשיו תקבל/י מייל לאישור צפייה, ואחרי האישור תישלח אליך תעודת השתתפות.'], res.j.training && res.j.training.recording_url, 'לצפייה בהקלטה');
+          else showDone(['התשלום התקבל וההרשמה אושרה, תודה!', 'אישור עם כל הפרטים נשלח למייל שלך.'], res.j.training && res.j.training.meet_url);
           if (window.gtag) gtag('event', 'purchase', { currency: 'ILS' });
           return;
         }
@@ -288,7 +315,7 @@
 
     api('/api/trainings/register', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug: current.slug, full_name: v.full_name, id_number: v.id_number, phone: v.phone, email: v.email, accepted_terms: true, pay_method: pay ? pay.value : 'card', website: $('website').value })
+      body: JSON.stringify({ slug: current.slug, full_name: v.full_name, id_number: v.id_number, phone: v.phone, email: v.email, accepted_terms: true, kind: recMode ? 'recording' : 'live', pay_method: pay ? pay.value : 'card', website: $('website').value })
     }).then(function (res) {
       if (!res.ok) return reset(res.j.error === 'invalid_field' ? (FIELD_ERR[res.j.field] || 'אחד הפרטים אינו תקין.') : (CODE_ERR[res.j.error] || 'ההרשמה לא הושלמה.' + contact));
       var j = res.j;
@@ -297,12 +324,12 @@
         return showDone([j.member ? 'ההרשמה אושרה, ללא תשלום (חבר/ת בית שמאי).' : 'ההרשמה אושרה, תודה!', 'אישור עם כל הפרטים נשלח למייל שלך.'], null);
       }
       if (j.next === 'manual') {
-        var i = j.instructions || {}; var lines = ['ההרשמה התקבלה וממתינה לאישור התשלום.', 'סכום לתשלום: ' + j.amount_nis + ' ₪ כולל מע״מ'];
+        var i = j.instructions || {}; var lines = [recMode ? 'בקשת הרכישה התקבלה וממתינה לאישור התשלום.' : 'ההרשמה התקבלה וממתינה לאישור התשלום.', 'סכום לתשלום: ' + j.amount_nis + ' ₪ כולל מע״מ'];
         if (j.pay_method === 'bit' && i.bit_phone) lines.push('ביט: ' + i.bit_phone);
         if (j.pay_method === 'paybox' && i.paybox_phone) lines.push('פייבוקס: ' + i.paybox_phone);
         if (j.pay_method === 'bank' && i.bank_account) lines.push('העברה בנקאית: ' + (i.bank_name || '') + ', סניף ' + (i.bank_branch || '') + ', חשבון ' + i.bank_account + (i.bank_holder ? ', על שם ' + i.bank_holder : ''));
         if (i.proof_email) lines.push('יש לשלוח אישור תשלום למייל ' + i.proof_email);
-        lines.push('אישור עם הקישור למפגש יישלח למייל אחרי אישור התשלום. פרטים נשלחו גם למייל שלך.');
+        lines.push(recMode ? 'הקישור להקלטה יישלח למייל אחרי אישור התשלום. פרטים נשלחו גם למייל שלך.' : 'אישור עם הקישור למפגש יישלח למייל אחרי אישור התשלום. פרטים נשלחו גם למייל שלך.');
         return showDone(lines, null);
       }
       // תשלום בכרטיס: יוצרים דף תשלום בשרת, והמחיר נקבע שם
@@ -324,10 +351,22 @@
     }).catch(function () { notice('לא הצלחנו לטעון את ההשתלמות. נסו שוב בעוד רגע.', false); });
     return;
   }
-  loadList();
-  function loadList() {
-    api('/api/trainings').then(function (res) { var t = res.ok ? res.j.trainings : []; renderList(t); injectEvents(t); })
-      .catch(function () { $('list').textContent = ''; $('list').appendChild(el('div', 'empty', 'לא הצלחנו לטעון את רשימת המפגשים. נסו שוב בעוד רגע.')); });
+  loadList(true);
+  function loadList(inlineFirst) {
+    api('/api/trainings').then(function (res) {
+      var t = res.ok ? res.j.trainings : [], recs = res.ok ? (res.j.recordings || []) : [];
+      injectEvents(t);
+      if (recs.length) { $('recSection').hidden = false; renderList(recs, $('recList'), true); }
+      if (inlineFirst && t.length) {
+        // בלי שלב ביניים: ההשתלמות הקרובה ביותר מוצגת מיד, עם המודעה והטופס מתחתיה
+        api('/api/trainings/' + t[0].slug).then(function (d) {
+          if (d.ok) showDetail(d.j.training, true); else { $('listSection').hidden = false; renderList(t); }
+        });
+        if (t.length > 1) { $('moreSection').hidden = false; renderList(t.slice(1), $('moreList')); }
+        return;
+      }
+      $('listSection').hidden = false; renderList(t);
+    }).catch(function () { $('list').textContent = ''; $('list').appendChild(el('div', 'empty', 'לא הצלחנו לטעון את רשימת המפגשים. נסו שוב בעוד רגע.')); });
   }
 })();
 </script>
