@@ -58,6 +58,7 @@
   .detail { display: grid; grid-template-columns: 1fr; gap: 28px; }
   .detail img.poster { width: 100%; max-width: 760px; border-radius: 14px; border: 1px solid #e1e8e1; }
   .detail .desc { white-space: pre-line; color: #333; max-width: 760px; }
+  .detail .desc .big { font-size: 1.35em; line-height: 1.5; }
   .facts { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0 18px; }
   .fact { background: var(--gray); border-radius: 12px; padding: 10px 18px; font-weight: 700; }
   .fact small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
@@ -197,6 +198,21 @@
   function when(iso) { return new Date(iso).toLocaleString('he-IL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' }); }
   function priceText(t) { return t.is_paid ? t.price_nis + ' ₪' : 'ללא תשלום'; }
   function notice(text, ok) { var n = $('notice'); n.textContent = text; n.className = 'msg ' + (ok ? 'ok' : 'err'); $('noticeBox').hidden = false; }
+  // עיצוב בסיסי בתיאור: **הדגשה** ו-++הגדלה++ (בונה אלמנטים בטוחים, בלי HTML מהשרת)
+  function richText(parent, s) {
+    var re = /(\*\*|\+\+)([\s\S]+?)\1/;
+    while (s) {
+      var m = re.exec(s);
+      if (!m) { parent.appendChild(document.createTextNode(s)); return; }
+      if (m.index) parent.appendChild(document.createTextNode(s.slice(0, m.index)));
+      var node = document.createElement(m[1] === '**' ? 'strong' : 'span');
+      if (m[1] === '++') node.className = 'big';
+      richText(node, m[2]);
+      parent.appendChild(node);
+      s = s.slice(m.index + m[0].length);
+    }
+  }
+  function plainText(s) { for (var i = 0; i < 3; i++) s = s.replace(/(\*\*|\+\+)([\s\S]+?)\1/g, '$2'); return s; }
   function safeHref(u) { return typeof u === 'string' && /^https:\/\//.test(u) ? u : null; }
   function api(path, opts) { return fetch(API + path, opts).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); }); }
 
@@ -210,7 +226,7 @@
         eventAttendanceMode: t.mode === 'online' ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
         eventStatus: 'https://schema.org/EventScheduled',
         location: t.mode === 'online' ? { '@type': 'VirtualLocation', url: 'https://betshamay.co.il/trainings/?t=' + t.slug } : { '@type': 'Place', name: t.location || 'יפורסם בהמשך' },
-        image: t.poster_url || undefined, description: t.description ? t.description.slice(0, 300) : undefined,
+        image: t.poster_url || undefined, description: t.description ? plainText(t.description).slice(0, 300) : undefined,
         organizer: { '@type': 'Organization', name: 'בית שמאי®', url: 'https://betshamay.co.il/' },
         offers: { '@type': 'Offer', price: t.is_paid ? String(t.price_nis) : '0', priceCurrency: 'ILS', url: 'https://betshamay.co.il/trainings/?t=' + t.slug, availability: t.registration_open ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut' }
       };
@@ -283,7 +299,7 @@
       if (t.seats_left != null) facts.appendChild(fact(String(t.seats_left), 'מקומות פנויים'));
     }
     var p = $('dPoster'); if (safeHref(t.poster_url)) { p.src = t.poster_url; p.hidden = false; }
-    $('dDesc').textContent = t.description || '';
+    var dd = $('dDesc'); dd.textContent = ''; richText(dd, t.description || '');
     renderShare(t);
     if (!recMode) injectEvents([t]);
 
