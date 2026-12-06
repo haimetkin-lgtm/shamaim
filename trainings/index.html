@@ -28,6 +28,23 @@
   gtag('js', new Date());
   gtag('config', 'G-2M3CBESSD5');
 </script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2093059441354983');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <style>
   :root { --green:#3a7d3e; --green-dark:#2a5c2e; --gold:#c8962a; --gold-light:#e8b84b; --dark:#1c2526; --gray:#f4f6f4; --text:#2d2d2d; --muted:#666; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -373,6 +390,7 @@
       if (!res.ok) return reset(res.j.error === 'invalid_field' ? (FIELD_ERR[res.j.field] || 'אחד הפרטים אינו תקין.') : (CODE_ERR[res.j.error] || 'ההרשמה לא הושלמה.' + contact));
       var j = res.j;
       if (window.gtag) gtag('event', 'generate_lead', { currency: 'ILS' });
+      if (window.fbq) fbq('track', 'Lead', { content_name: current.slug, content_category: 'training_registration', value: 0, currency: 'ILS' });
       if (j.next === 'done') {
         return showDone([j.member ? 'ההרשמה אושרה, ללא תשלום (חבר/ת בית שמאי).' : 'ההרשמה אושרה, תודה!', 'אישור עם כל הפרטים נשלח למייל שלך.'], null);
       }
