@@ -54,6 +54,19 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
 ]}
 </script>
 <style>
+  .share-sec { padding: 40px; background: #fff; }
+  .share-wrap { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; border-top: 1px solid #d9e2da; padding-top: 24px; }
+  .share h3 { font-size: 1.05rem; margin: 0 0 12px; color: var(--green-dark); }
+  .share-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sh { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 700; color: #fff; text-decoration: none; border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer; background: #4a5a4b; }
+  .sh:hover { filter: brightness(1.12); }
+  .sh.wa { background: #1faa52; } .sh.fb { background: #1877f2; } .sh.li { background: #0a66c2; } .sh.tg { background: #229ed9; } .sh.x { background: #111; } .sh.nat { background: var(--gold); }
+  .share-note { font-size: 13px; color: #4f6350; margin-top: 8px; min-height: 18px; }
+  .qr-card { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid #e6d3a8; border-radius: 14px; padding: 12px 16px; box-shadow: 0 4px 16px rgba(42,92,46,.08); }
+  .qr-card img { width: 112px; height: 112px; display: block; }
+  .qr-card b { display: block; color: var(--green-dark); font-size: 15px; }
+  .qr-card span { display: block; color: #5b6b5c; font-size: 13px; margin-top: 2px; }
+  @media (max-width: 640px) { .share-sec { padding: 32px 20px; } .share-wrap { justify-content: center; } .qr-card img { width: 96px; height: 96px; } }
   :root { --green:#3a7d3e; --green-dark:#2a5c2e; --gold:#c8962a; --gold-light:#e8b84b; --dark:#1c2526; --gray:#f4f6f4; --text:#2d2d2d; --muted:#666; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -195,6 +208,20 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
       <button type="submit" class="btn" id="submitBtn">המשך לתשלום ←</button>
       <p class="small">הפרטים ישמשו להפעלת החברות, להפקת תעודת חבר, ולשליחת תזכורות חידוש.</p>
     </form>
+  </div>
+</section>
+
+<section class="share-sec" aria-label="שיתוף">
+  <div class="container share-wrap">
+    <div class="share">
+      <h3>שיתוף עם עמיתים</h3>
+      <div class="share-row" id="shareRow"></div>
+      <p class="share-note" id="shareNote" role="status"></p>
+    </div>
+    <div class="qr-card">
+      <img src="qr-membership.svg" alt="קוד QR לעמוד ההצטרפות לבית שמאי" width="112" height="112" loading="lazy">
+      <div><b>סרקו להצטרפות</b><span>betshamay.co.il/membership</span></div>
+    </div>
   </div>
 </section>
 
@@ -356,6 +383,33 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
     plans = res.j.plans || []; manual = res.j.manual_methods || []; renderPlans();
   }).catch(function () { $('plans').textContent = ''; $('plans').appendChild(el('div', 'empty', 'לא הצלחנו לטעון את המסלולים. נסו שוב בעוד רגע.')); });
 })();
+</script>
+<script>
+  // כפתורי שיתוף לעמוד החברות (כמו בעמוד ההשתלמויות). הקישור המשותף הוא העמוד עצמו, עם תמונת השיתוף שלו.
+  (function () {
+    var url = 'https://betshamay.co.il/membership/', title = 'הצטרפו לבית שמאי®: חברות שנתית, השתלמויות וכלי VDA';
+    var row = document.getElementById('shareRow'), note = document.getElementById('shareNote'), enc = encodeURIComponent;
+    if (!row) return;
+    function mk(tag, cls, text) { var e = document.createElement(tag); e.className = cls; e.textContent = text; return e; }
+    function link(cls, label, href) { var a = mk('a', 'sh ' + cls, label); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; row.appendChild(a); }
+    if (navigator.share) {
+      var nb = mk('button', 'sh nat', 'שיתוף מהמכשיר'); nb.type = 'button';
+      nb.onclick = function () { navigator.share({ title: title, text: title, url: url }).catch(function () {}); };
+      row.appendChild(nb);
+    }
+    link('wa', 'וואטסאפ', 'https://wa.me/?text=' + enc(title + '\n' + url));
+    link('fb', 'פייסבוק', 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url));
+    link('li', 'לינקדין', 'https://www.linkedin.com/sharing/share-offsite/?url=' + enc(url));
+    link('tg', 'טלגרם', 'https://t.me/share/url?url=' + enc(url) + '&text=' + enc(title));
+    link('x', 'X', 'https://twitter.com/intent/tweet?url=' + enc(url) + '&text=' + enc(title));
+    var cb = mk('button', 'sh', 'העתקת קישור'); cb.type = 'button';
+    cb.onclick = function () {
+      function ok() { note.textContent = 'הקישור הועתק'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function () { window.prompt('העתק את הקישור:', url); });
+      else window.prompt('העתק את הקישור:', url);
+    };
+    row.appendChild(cb);
+  })();
 </script>
 </body>
 </html>
