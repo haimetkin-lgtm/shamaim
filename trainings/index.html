@@ -104,6 +104,7 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
   .opt { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 600; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 10px; padding: 12px 14px; cursor: pointer; margin: 0; }
   .opt input { width: 20px; height: 20px; margin-top: 3px; flex: 0 0 auto; }
   .opt:has(input:checked) { border-color: var(--gold-light); background: rgba(232,184,75,.14); }
+  .opt .pr { margin-right: auto; color: var(--gold-light); font-weight: 800; white-space: nowrap; }
   .hp { position: absolute; right: 0; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
   footer { background: var(--dark); color: #8a9e8b; padding: 36px 40px; text-align: center; font-size: 14px; }
   footer a { color: var(--gold-light); text-decoration: none; }
@@ -160,6 +161,8 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
     <form id="regForm" novalidate>
       <div id="formErr" class="msg err" hidden role="alert"></div>
       <div class="hp" aria-hidden="true"><label for="website">אל תמלאו שדה זה</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="row" id="buyRow" hidden><label id="buyLabel">מה תרצו לרכוש? *</label><div class="opts" id="buyOpts" role="radiogroup" aria-labelledby="buyLabel"></div></div>
+      <div class="row" id="slidesRow" hidden><label id="slidesLabel">בחירת מצגות (אפשר לסמן כמה) *</label><div class="opts" id="slidesOpts" role="group" aria-labelledby="slidesLabel"></div></div>
       <div class="row"><label for="full_name">שם מלא *</label><input id="full_name" type="text" required autocomplete="name" maxlength="120"></div>
       <div class="row"><label for="id_number">מספר תעודת זהות *</label><input id="id_number" type="text" inputmode="numeric" required autocomplete="off" maxlength="9" class="ltr" placeholder="9 ספרות"></div>
       <div class="row"><label for="phone">נייד *</label><input id="phone" type="tel" required autocomplete="tel" maxlength="30" class="ltr" placeholder="05X-XXXXXXX"></div>
@@ -187,7 +190,7 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
 
 <section id="recSection" hidden>
   <div class="container">
-    <h2>השתלמויות שהתקיימו: הקלטות לרכישה</h2>
+    <h2>השתלמויות שהתקיימו: הקלטות ומצגות לרכישה</h2>
     <div id="recList" class="cards"></div>
   </div>
 </section>
@@ -208,7 +211,7 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
   var KINDS = { seminar: 'השתלמות', course: 'קורס', study_day: 'יום עיון' };
   var METHODS = { card: 'כרטיס אשראי (תשלום מאובטח בקארדקום)', bit: 'ביט', paybox: 'פייבוקס', bank: 'העברה בנקאית' };
   var params = new URLSearchParams(location.search);
-  var current = null;
+  var current = null, buyMode = null;
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -262,11 +265,22 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
       b.appendChild(el('h3', null, t.title));
       b.appendChild(el('div', 'm', when(t.starts_at)));
       b.appendChild(el('div', 'm', t.mode === 'online' ? 'מקוון, Google Meet' : (t.location || '')));
-      b.appendChild(el('div', 'p', recordings ? 'הקלטה: ' + t.recording_price_nis + ' ₪ כולל מע״מ' : priceText(t) + (t.is_paid && t.free_for_members ? ' | חינם לחברים' : '')));
+      b.appendChild(el('div', 'p', recordings ? pastOffer(t) : priceText(t) + (t.is_paid && t.free_for_members ? ' | חינם לחברים' : '')));
       a.appendChild(b); box.appendChild(a);
     });
   }
 
+  // מה מוצע לרכישה בהשתלמות שהתקיימה: הקלטה, מצגות או שתיהן
+  function slidesPrice(t) {
+    var ps = (t.slides || []).map(function (x) { return x.price_nis; }), min = Math.min.apply(null, ps);
+    return (ps.every(function (p) { return p === min; }) ? '' : 'מ-') + min + ' ₪ למצגת';
+  }
+  function pastOffer(t) {
+    var parts = [];
+    if (t.recording_available) parts.push('הקלטה: ' + t.recording_price_nis + ' ₪');
+    if (t.slides_available && t.slides && t.slides.length) parts.push('מצגות: ' + slidesPrice(t));
+    return parts.join(' | ') + ' כולל מע״מ';
+  }
   function fact(big, small) { var f = el('div', 'fact', big); f.appendChild(el('small', null, small)); return f; }
 
   // שיתוף: הקישור שמשותף הוא עמוד השיתוף בשרת (insure.co.il/s/...), כדי שבוואטסאפ, פייסבוק ולינקדין תופיע מודעת ההשתלמות עצמה
@@ -298,7 +312,10 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
   var recMode = false;
   function showDetail(t, inline) {
     current = t;
-    recMode = !!t.recording_available && (t.ends_at ? new Date(t.ends_at) : new Date(new Date(t.starts_at).getTime() + 2 * 3600 * 1000)).getTime() <= Date.now();
+    var ended = (t.ends_at ? new Date(t.ends_at) : new Date(new Date(t.starts_at).getTime() + 2 * 3600 * 1000)).getTime() <= Date.now();
+    var canRec = ended && !!t.recording_available, canSlides = ended && !!t.slides_available && !!(t.slides && t.slides.length);
+    recMode = canRec || canSlides;
+    buyMode = canRec ? 'recording' : canSlides ? 'slides' : null;
     var pastNoRec = !recMode && new Date(t.starts_at).getTime() <= Date.now();
     if (pastNoRec) { notice('ההשתלמות הסתיימה.', false); $('listSection').hidden = false; loadList(); return; }
     document.title = t.title + ' | בית שמאי®';
@@ -308,8 +325,8 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
     var facts = $('dFacts'); facts.textContent = '';
     facts.appendChild(fact(when(t.starts_at), recMode ? 'השתלמות שהתקיימה' : (KINDS[t.kind] || '')));
     if (recMode) {
-      facts.appendChild(fact('הקלטה', 'הקישור נשלח למייל אחרי התשלום'));
-      facts.appendChild(fact(t.recording_price_nis + ' ₪ כולל מע״מ', 'מחיר ההקלטה'));
+      if (canRec) facts.appendChild(fact(t.recording_price_nis + ' ₪ כולל מע״מ', 'הקלטה, הקישור נשלח במייל'));
+      if (canSlides) facts.appendChild(fact(slidesPrice(t), t.slides.length === 1 ? 'מצגת ההשתלמות (PDF)' : t.slides.length + ' מצגות (PDF)'));
     } else {
       facts.appendChild(fact(t.mode === 'online' ? 'מקוון ב-Google Meet' : (t.location || 'יפורסם בהמשך'), 'אופן המפגש'));
       facts.appendChild(fact(priceText(t) + (t.is_paid ? ' כולל מע״מ' : ''), t.is_paid && t.free_for_members ? 'חינם לחברי בית שמאי' : 'עלות'));
@@ -323,10 +340,9 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
     var closed = !recMode && (!t.registration_open || t.seats_left === 0);
     if (closed) { $('regForm').hidden = true; $('register').hidden = true; notice(t.seats_left === 0 ? 'ההשתלמות מלאה.' : 'ההרשמה להשתלמות זו סגורה.', false); return; }
 
-    var paid = recMode || t.is_paid, price = recMode ? t.recording_price_nis : t.price_nis;
-    $('priceLine').hidden = !paid; $('priceVal').textContent = paid ? price + ' ₪' : '';
-    $('register').querySelector('h2').textContent = recMode ? 'רכישת ההקלטה' : 'הרשמה';
-    $('submitBtn').textContent = recMode ? 'רכישת ההקלטה והמשך לתשלום ←' : (t.is_paid ? 'הרשמה והמשך לתשלום ←' : 'הרשמה');
+    var paid = recMode || t.is_paid;
+    $('priceLine').hidden = !paid;
+    buildBuyOptions(t, canRec, canSlides);
     $('payRow').hidden = !paid || !(t.manual_methods && t.manual_methods.length);
     $('memberNote').hidden = recMode || !(t.is_paid && t.free_for_members);
     $('idNote').hidden = recMode;
@@ -336,6 +352,41 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
         var l = el('label', 'opt'); var r = document.createElement('input'); r.type = 'radio'; r.name = 'pay'; r.value = m; if (i === 0) r.checked = true;
         l.appendChild(r); l.appendChild(el('span', null, METHODS[m])); opts.appendChild(l);
       });
+    }
+  }
+
+  // בחירה בין הקלטה למצגות (כשיש את שתיהן), ורשימת המצגות לסימון
+  function buildBuyOptions(t, canRec, canSlides) {
+    var bo = $('buyOpts'), so = $('slidesOpts'); bo.textContent = ''; so.textContent = '';
+    $('buyRow').hidden = !(canRec && canSlides);
+    if (canRec && canSlides) {
+      [['recording', 'ההקלטה', t.recording_price_nis + ' ₪'], ['slides', 'מצגות ההשתלמות (PDF)', slidesPrice(t)]].forEach(function (o) {
+        var l = el('label', 'opt'); var r = document.createElement('input'); r.type = 'radio'; r.name = 'buy'; r.value = o[0]; r.checked = buyMode === o[0];
+        r.onchange = function () { buyMode = r.value; applyBuy(); };
+        l.appendChild(r); l.appendChild(el('span', null, o[1])); l.appendChild(el('span', 'pr', o[2])); bo.appendChild(l);
+      });
+    }
+    if (canSlides) {
+      t.slides.forEach(function (x) {
+        var l = el('label', 'opt'); var c = document.createElement('input'); c.type = 'checkbox'; c.name = 'slide'; c.value = x.id; c.checked = t.slides.length === 1;
+        c.onchange = applyBuy;
+        l.appendChild(c); l.appendChild(el('span', null, x.title)); l.appendChild(el('span', 'pr', x.price_nis + ' ₪')); so.appendChild(l);
+      });
+    }
+    applyBuy();
+  }
+  function selectedSlides() { return [].slice.call(document.querySelectorAll('input[name=slide]:checked')).map(function (i) { return i.value; }); }
+  function applyBuy() {
+    var t = current, h = $('register').querySelector('h2'), b = $('submitBtn');
+    $('slidesRow').hidden = buyMode !== 'slides';
+    if (buyMode === 'slides') {
+      var sel = selectedSlides(), total = 0;
+      (t.slides || []).forEach(function (x) { if (sel.indexOf(x.id) >= 0) total += x.price_nis; });
+      $('priceVal').textContent = total + ' ₪'; h.textContent = 'רכישת מצגות'; b.textContent = 'רכישת המצגות והמשך לתשלום ←';
+    } else if (buyMode === 'recording') {
+      $('priceVal').textContent = t.recording_price_nis + ' ₪'; h.textContent = 'רכישת ההקלטה'; b.textContent = 'רכישת ההקלטה והמשך לתשלום ←';
+    } else {
+      $('priceVal').textContent = t.is_paid ? t.price_nis + ' ₪' : ''; h.textContent = 'הרשמה'; b.textContent = t.is_paid ? 'הרשמה והמשך לתשלום ←' : 'הרשמה';
     }
   }
 
@@ -349,7 +400,7 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
   }
 
   var FIELD_ERR = { name: 'יש להזין שם מלא.', id: 'מספר תעודת הזהות אינו תקין.', phone: 'יש להזין מספר נייד תקין.', email: 'כתובת האימייל אינה תקינה.', terms: 'יש לאשר את תנאי השימוש ומדיניות הפרטיות.' };
-  var CODE_ERR = { recording_unavailable: 'ההקלטה אינה זמינה כרגע.', already_registered: 'כבר נרשמת להשתלמות זו עם תעודת הזהות הזו.', closed: 'ההרשמה להשתלמות זו נסגרה.', full: 'ההשתלמות מלאה.', not_found: 'ההשתלמות לא נמצאה.' };
+  var CODE_ERR = { recording_unavailable: 'ההקלטה אינה זמינה כרגע.', slides_unavailable: 'המצגות אינן זמינות כרגע.', invalid_slides: 'יש לבחור לפחות מצגת אחת.', already_purchased: 'כבר רכשת אחת מהמצגות שסימנת (או שהרכישה ממתינה לאישור תשלום). בטלו את הסימון שלה ונסו שוב.', already_registered: 'כבר נרשמת להשתלמות זו עם תעודת הזהות הזו.', closed: 'ההרשמה להשתלמות זו נסגרה.', full: 'ההשתלמות מלאה.', not_found: 'ההשתלמות לא נמצאה.' };
 
   // חזרה מדף התשלום
   function handleReturn(regId) {
@@ -359,7 +410,8 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
     (function poll() {
       api('/api/trainings/registration/' + regId).then(function (res) {
         if (res.ok && res.j.status === 'confirmed') {
-          if (res.j.kind === 'recording') showDone(['התשלום התקבל, תודה!', 'הקישור להקלטה נשלח למייל שלך.', 'כ-24 שעות מעכשיו תקבל/י מייל לאישור צפייה, ואחרי האישור תישלח אליך תעודת השתתפות.'], res.j.training && res.j.training.recording_url, 'לצפייה בהקלטה');
+          if (res.j.kind === 'slides') showDone(['התשלום התקבל, תודה!', 'קישור להורדת המצגות נשלח גם למייל שלך. העמוד פתוח להורדה 30 יום.'], res.j.slides_url, 'להורדת המצגות');
+          else if (res.j.kind === 'recording') showDone(['התשלום התקבל, תודה!', 'הקישור להקלטה נשלח למייל שלך.', 'כ-24 שעות מעכשיו תקבל/י מייל לאישור צפייה, ואחרי האישור תישלח אליך תעודת השתתפות.'], res.j.training && res.j.training.recording_url, 'לצפייה בהקלטה');
           else showDone(['התשלום התקבל וההרשמה אושרה, תודה!', 'אישור עם כל הפרטים נשלח למייל שלך.'], res.j.training && res.j.training.meet_url);
           if (window.gtag) gtag('event', 'purchase', { currency: 'ILS' });
           return;
@@ -379,13 +431,15 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
     if (!v.full_name || !v.id_number || !v.phone || !v.email) return fail('יש למלא את כל שדות החובה.');
     if (!$('terms').checked) return fail(FIELD_ERR.terms);
     var pay = document.querySelector('input[name=pay]:checked');
+    var slideIds = recMode && buyMode === 'slides' ? selectedSlides() : null;
+    if (slideIds && !slideIds.length) return fail(CODE_ERR.invalid_slides);
     btn.disabled = true; var label = btn.textContent; btn.textContent = 'שולחים...';
     function reset(text) { btn.disabled = false; btn.textContent = label; fail(text); }
     var contact = ' אפשר לנסות שוב או לפנות אלינו בוואטסאפ 052-3728828.';
 
     api('/api/trainings/register', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug: current.slug, full_name: v.full_name, id_number: v.id_number, phone: v.phone, email: v.email, accepted_terms: true, kind: recMode ? 'recording' : 'live', pay_method: pay ? pay.value : 'card', website: $('website').value })
+      body: JSON.stringify({ slug: current.slug, full_name: v.full_name, id_number: v.id_number, phone: v.phone, email: v.email, accepted_terms: true, kind: recMode ? buyMode : 'live', slide_ids: slideIds || undefined, pay_method: pay ? pay.value : 'card', website: $('website').value })
     }).then(function (res) {
       if (!res.ok) return reset(res.j.error === 'invalid_field' ? (FIELD_ERR[res.j.field] || 'אחד הפרטים אינו תקין.') : (CODE_ERR[res.j.error] || 'ההרשמה לא הושלמה.' + contact));
       var j = res.j;
@@ -400,7 +454,7 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
         if (j.pay_method === 'paybox' && i.paybox_phone) lines.push('פייבוקס: ' + i.paybox_phone);
         if (j.pay_method === 'bank' && i.bank_account) lines.push('העברה בנקאית: ' + (i.bank_name || '') + ', סניף ' + (i.bank_branch || '') + ', חשבון ' + i.bank_account + (i.bank_holder ? ', על שם ' + i.bank_holder : ''));
         if (i.proof_email) lines.push('יש לשלוח אישור תשלום למייל ' + i.proof_email);
-        lines.push(recMode ? 'הקישור להקלטה יישלח למייל אחרי אישור התשלום. פרטים נשלחו גם למייל שלך.' : 'אישור עם הקישור למפגש יישלח למייל אחרי אישור התשלום. פרטים נשלחו גם למייל שלך.');
+        lines.push(recMode && buyMode === 'slides' ? 'הקישור להורדת המצגות יישלח למייל אחרי אישור התשלום. פרטים נשלחו גם למייל שלך.' : recMode ? 'הקישור להקלטה יישלח למייל אחרי אישור התשלום. פרטים נשלחו גם למייל שלך.' : 'אישור עם הקישור למפגש יישלח למייל אחרי אישור התשלום. פרטים נשלחו גם למייל שלך.');
         return showDone(lines, null);
       }
       // תשלום בכרטיס: יוצרים דף תשלום בשרת, והמחיר נקבע שם
