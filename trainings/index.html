@@ -164,15 +164,15 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
       <div class="row" id="buyRow" hidden><label id="buyLabel">מה תרצו לרכוש? *</label><div class="opts" id="buyOpts" role="radiogroup" aria-labelledby="buyLabel"></div></div>
       <div class="row" id="slidesRow" hidden><label id="slidesLabel">בחירת מצגות (אפשר לסמן כמה) *</label><div class="opts" id="slidesOpts" role="group" aria-labelledby="slidesLabel"></div></div>
       <div class="row"><label for="full_name">שם מלא *</label><input id="full_name" type="text" required autocomplete="name" maxlength="120"></div>
-      <div class="row"><label for="id_number">מספר תעודת זהות *</label><input id="id_number" type="text" inputmode="numeric" required autocomplete="off" maxlength="9" class="ltr" placeholder="9 ספרות"></div>
+      <div class="row" id="idRow"><label for="id_number">מספר תעודת זהות (לא חובה)</label><input id="id_number" type="text" inputmode="numeric" autocomplete="off" maxlength="9" class="ltr" placeholder="9 ספרות"><p class="small" style="text-align:right; margin:6px 0 0;">נדרש להפקת תעודת השתתפות. בלי מספר תעודת זהות לא תונפק תעודה.</p></div>
       <div class="row"><label for="phone">נייד *</label><input id="phone" type="tel" required autocomplete="tel" maxlength="30" class="ltr" placeholder="05X-XXXXXXX"></div>
       <div class="row"><label for="email">אימייל *</label><input id="email" type="email" required autocomplete="email" maxlength="160" class="ltr" placeholder="name@example.com"></div>
       <div class="row" id="payRow" hidden>
         <label id="payLabel">אופן תשלום *</label>
         <div class="opts" id="payOpts" role="radiogroup" aria-labelledby="payLabel"></div>
       </div>
-      <p id="memberNote" class="small" style="text-align:right; margin:-6px 0 16px;" hidden>חבר/ת בית שמאי פעילה? ההשתלמות ללא תשלום. המערכת מזהה אותך לפי תעודת הזהות והמייל, ואין צורך לבחור כלום.</p>
-      <label class="check" for="terms"><input id="terms" type="checkbox" required><span>קראתי ואני מסכים/ה ל<a href="../terms/" target="_blank" rel="noopener" style="color:var(--gold-light); font-weight:700;">תנאי השימוש</a> ול<a href="../privacy/" target="_blank" rel="noopener" style="color:var(--gold-light); font-weight:700;">מדיניות הפרטיות</a>. מספר תעודת הזהות נדרש להפקת תעודת ההשתתפות.</span></label>
+      <p id="memberNote" class="small" style="text-align:right; margin:-6px 0 16px;" hidden>חבר/ת בית שמאי פעילה? ההשתלמות ללא תשלום. להכרה כחבר/ה יש להזין את תעודת הזהות והמייל שבהם נרשמתם לחברות. בלי תעודת זהות לא ניתן לזהות חברות, והרישום יהיה בתשלום.</p>
+      <label class="check" for="terms"><input id="terms" type="checkbox" required><span>קראתי ואני מסכים/ה ל<a href="../terms/" target="_blank" rel="noopener" style="color:var(--gold-light); font-weight:700;">תנאי השימוש</a> ול<a href="../privacy/" target="_blank" rel="noopener" style="color:var(--gold-light); font-weight:700;">מדיניות הפרטיות</a>. מספר תעודת הזהות, אם הוזן, משמש להפקת תעודת ההשתתפות ולזיהוי חבר בית שמאי.</span></label>
       <p id="idNote" class="msg ok" style="margin:0 0 16px; text-align:right; font-weight:700;">בכניסתך להשתלמות הזדהה בשם המלא שבו נרשמת. עניין זה חשוב לצורך הפקת התעודה שלך.</p>
       <div class="price-line" id="priceLine"><span>סה״כ לתשלום<small id="priceSmall">כולל מע״מ</small></span><b id="priceVal"></b></div>
       <button type="submit" class="btn" id="submitBtn">הרשמה</button>
@@ -379,6 +379,8 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
   function applyBuy() {
     var t = current, h = $('register').querySelector('h2'), b = $('submitBtn');
     $('slidesRow').hidden = buyMode !== 'slides';
+    // רכישת מצגות לא כוללת תעודה, ולכן לא מבקשים תעודת זהות
+    $('idRow').hidden = buyMode === 'slides'; if (buyMode === 'slides') $('id_number').value = '';
     if (buyMode === 'slides') {
       var sel = selectedSlides(), total = 0;
       (t.slides || []).forEach(function (x) { if (sel.indexOf(x.id) >= 0) total += x.price_nis; });
@@ -428,7 +430,7 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
     function fail(text) { err.textContent = text; err.hidden = false; err.scrollIntoView({ block: 'center' }); }
     err.hidden = true;
     var v = { full_name: $('full_name').value.trim(), id_number: $('id_number').value.trim(), phone: $('phone').value.trim(), email: $('email').value.trim() };
-    if (!v.full_name || !v.id_number || !v.phone || !v.email) return fail('יש למלא את כל שדות החובה.');
+    if (!v.full_name || !v.phone || !v.email) return fail('יש למלא את כל שדות החובה.');
     if (!$('terms').checked) return fail(FIELD_ERR.terms);
     var pay = document.querySelector('input[name=pay]:checked');
     var slideIds = recMode && buyMode === 'slides' ? selectedSlides() : null;
