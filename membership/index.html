@@ -292,10 +292,9 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
 
   function choose(p) {
     current = p;
-    var ch = $('chosen'); ch.textContent = 'המסלול שנבחר: ' + p.name + ', ' + p.price_nis.toLocaleString('he-IL') + ' ₪';
+    var ch = $('chosen'); ch.textContent = 'המסלול שנבחר: ' + p.name + ', ' + p.price_nis.toLocaleString('he-IL') + ' ₪' + (p.max_payments > 1 ? ' (בכרטיס אשראי: עד ' + p.max_payments + ' תשלומים) ' : ' ');
     var back = el('a', null, 'החלפת מסלול'); back.href = '#plansSection'; ch.appendChild(back);
     $('priceVal').textContent = p.price_nis.toLocaleString('he-IL') + ' ₪';
-    if (p.max_payments > 1) ch.textContent += ' (בכרטיס אשראי: עד ' + p.max_payments + ' תשלומים)';
     $('vdaRow').hidden = !p.vda_choice;
     var vo = $('vdaOpts'); vo.textContent = '';
     if (p.vda_choice) ['water', 'war', 'both'].forEach(function (k, i) {
