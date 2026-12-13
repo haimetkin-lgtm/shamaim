@@ -273,7 +273,7 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
       if (p.image_url && /^https:\/\//.test(p.image_url)) { im = el('img', 'pimg'); im.src = p.image_url; im.alt = p.name; im.loading = 'lazy'; if (p.image_position !== 'bottom') { c.appendChild(im); im = null; } }
       c.appendChild(el('h3', null, p.name));
       c.appendChild(el('p', 'tl', p.tagline));
-      var pr = el('div', 'price', p.price_nis.toLocaleString('he-IL') + ' ₪'); pr.appendChild(el('small', null, 'כולל מע״מ, ל-12 חודשים')); c.appendChild(pr);
+      var pr = el('div', 'price', p.price_nis.toLocaleString('he-IL') + ' ₪'); pr.appendChild(el('small', null, 'כולל מע״מ, ל-12 חודשים')); if (p.max_payments > 1) pr.appendChild(el('small', null, 'בכרטיס אשראי: עד ' + p.max_payments + ' תשלומים')); c.appendChild(pr);
       var ul = el('ul'); (p.benefits || []).forEach(function (b) { ul.appendChild(el('li', null, b)); }); c.appendChild(ul);
       var b = el('button', 'btn', 'הצטרפות למסלול');
       if (im) { im.style.marginTop = 'auto'; b.style.marginTop = '0'; c.appendChild(im); } b.type = 'button'; b.onclick = function () { choose(p); }; c.appendChild(b);
@@ -295,6 +295,7 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
     var ch = $('chosen'); ch.textContent = 'המסלול שנבחר: ' + p.name + ', ' + p.price_nis.toLocaleString('he-IL') + ' ₪';
     var back = el('a', null, 'החלפת מסלול'); back.href = '#plansSection'; ch.appendChild(back);
     $('priceVal').textContent = p.price_nis.toLocaleString('he-IL') + ' ₪';
+    if (p.max_payments > 1) ch.textContent += ' (בכרטיס אשראי: עד ' + p.max_payments + ' תשלומים)';
     $('vdaRow').hidden = !p.vda_choice;
     var vo = $('vdaOpts'); vo.textContent = '';
     if (p.vda_choice) ['water', 'war', 'both'].forEach(function (k, i) {
