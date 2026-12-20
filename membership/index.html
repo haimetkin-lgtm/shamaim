@@ -355,6 +355,14 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
   var FIELD_ERR = { name: 'יש להזין שם מלא.', id: 'מספר תעודת הזהות אינו תקין.', phone: 'יש להזין מספר נייד תקין.', email: 'כתובת האימייל אינה תקינה.', terms: 'יש לאשר את תנאי השימוש ומדיניות הפרטיות.', vda: 'יש לבחור לאיזה כלי VDA המנוי.', gender: 'יש לבחור מין, לניסוח תעודת החבר.' };
   var contact = ' אפשר לפנות אלינו בוואטסאפ 052-3728828 או למייל office@betshamay.co.il.';
 
+  // אירוע רכישה ל-Meta: פעם אחת לכל הזמנה, גם אחרי רענון
+  function trackPurchase(id, j) {
+    if (!window.fbq || !(j.amount_nis > 0)) return;
+    var key = 'fbq_purchase_' + id;
+    try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
+    fbq('track', 'Purchase', { value: j.amount_nis, currency: 'ILS', content_name: j.plan_name }, { eventID: id });
+  }
+
   // חזרה מדף התשלום
   function handleReturn(id) {
     $('plansSection').hidden = true; $('register').hidden = false; $('orderForm').hidden = true;
@@ -363,6 +371,7 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
     (function poll() {
       api('/api/membership/order/' + id).then(function (res) {
         if (res.ok && res.j.active) {
+          trackPurchase(id, res.j);
           var lines = ['התשלום התקבל והחברות הופעלה, ברוכים הבאים!', 'מסלול: ' + res.j.plan_name + '. תוקף עד ' + dmy(res.j.expires_on) + '.', 'תעודת החבר נשלחה גם למייל שלכם.'];
           var links = [{ href: res.j.cert_url, text: 'תעודת חבר לשנת ' + res.j.cert_year + ' (להדפסה או שמירה כ-PDF)' }];
           if (res.j.card_token) { lines.push('המסלול כולל כרטיס חבר ושרוך: נשמח לכתובת מגורים ולתמונה.'); links.push({ href: 'https://betshamay.co.il/membership/card/?t=' + res.j.card_token, text: 'מילוי כתובת והעלאת תמונה לכרטיס' }); }
@@ -403,6 +412,7 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
       return api('/api/decisions/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ product: 'membership', kind: 'enroll', case_id: j.order_id }) }).then(function (c) {
         if (!c.ok || !c.j.payment_url) return reset('לא הצלחנו ליצור דף תשלום.' + contact);
         if (window.gtag) gtag('event', 'begin_checkout', { value: current.price_nis, currency: 'ILS' });
+        if (window.fbq) fbq('track', 'InitiateCheckout', { value: current.price_nis, currency: 'ILS', content_name: current.name });
         location.href = c.j.payment_url;
       });
     }).catch(function () { reset('אירעה שגיאה.' + contact); });
