@@ -2135,5 +2135,15 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
   })();
 </script>
 
+<script>
+// מענה מיידי במייל לפונה. הטופס עצמו ממשיך להישלח ל-Formspree כרגיל
+document.getElementById('contact-form').addEventListener('submit', function () {
+  var f = this.elements;
+  try {
+    navigator.sendBeacon('https://www.insure.co.il/api/contact-reply',
+      new Blob([JSON.stringify({ name: f.namedItem('name').value, email: f.namedItem('email').value })], { type: 'text/plain' }));
+  } catch (e) {}
+});
+</script>
 </body>
 </html>
