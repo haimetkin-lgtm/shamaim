@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>תעודה | בית שמאי®</title><link rel="icon" type="image/png" href="../../logo-seal.png"><style>
+@page{size:A4 landscape;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Arial,"Liberation Sans",sans-serif;background:#e9e9e4;color:#222}
+#f{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:16px 20px;background:#fff;border-bottom:1px solid #ccc}
+#f label{font-size:14px;display:flex;flex-direction:column;gap:4px}#f input,#f select{font:16px Arial;padding:8px;border:1px solid #999;border-radius:6px;min-width:150px}#course{width:360px}
+button{font:bold 16px Arial;padding:10px 22px;background:#245a2c;color:#fff;border:0;border-radius:6px;cursor:pointer}#msg{flex-basis:100%;font-size:14px;color:#555;margin:0}#msg.bad{color:#b00020;font-weight:bold}
+#c{position:relative;width:297mm;height:210mm;margin:20px auto;background:#fffcf0;overflow:hidden;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.b{position:absolute}.b1{inset:5mm;border:1.8mm solid #b8861f}.b2{inset:10.2mm;border:.55mm solid #245a2c}.b3{inset:12.6mm;border:.35mm solid #b8861f}.k{position:absolute;width:6mm;height:6mm;background:#b8861f}
+#seal{position:absolute;top:16.5mm;left:138.5mm;width:20mm}#logo{position:absolute;top:18mm;right:22mm;width:61mm}
+.t{position:absolute;left:18mm;right:18mm;white-space:nowrap;line-height:1.15}
+@media print{body{background:#fff}#f{display:none}#c{margin:0}}
+
+#f{justify-content:center}#wrap{overflow-x:auto}#wait{text-align:center;font-size:18px;padding:60px 20px}[hidden]{display:none!important}</style></head><body>
+<div id="wait" role="status">טוען את התעודה...</div>
+<div id="f" hidden><button type="button" onclick="window.print()">הדפסה או שמירה כ-PDF</button><p id="msg" style="text-align:center">בחלון ההדפסה בוחרים "שמירה כ-PDF". אם הצבעים חסרים, מסמנים "גרפיקת רקע".</p></div>
+<div id="wrap" hidden><div id="c"><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div><i class="k" style="top:2.7mm;left:2.7mm"></i><i class="k" style="top:2.7mm;right:2.7mm"></i><i class="k" style="bottom:2.7mm;left:2.7mm"></i><i class="k" style="bottom:2.7mm;right:2.7mm"></i>
+<img id="seal" src="../../logo-seal.png" alt=""><img id="logo" src="../../logo-beit-shamay-school.png" alt="בית שמאי">
+<div class="t" style="top:38mm;font:bold 7mm Arial;color:#245a2c">בית שמאי®</div><div class="t" dir="ltr" style="top:46mm;font:bold 5mm Arial;color:#245a2c">Beit Shamay®</div><div class="t" style="top:52.3mm;font-size:4.2mm;color:#666">בית הספר לפרקטיקה שמאית</div><div style="position:absolute;top:59.3mm;left:104mm;width:89mm;height:.5mm;background:#b8861f"></div>
+<div class="t" style="top:62.5mm;font:bold 14mm Arial;color:#1c2526">תעודת סיום</div><div class="t" dir="ltr" style="top:79mm;font-size:5.8mm;color:#555">Certificate of Completion</div><div class="t" style="top:87.3mm;font:bold 6.3mm Arial;color:#b8861f">לימודי תעודה</div><div class="t" style="top:96.5mm;font-size:5.3mm;color:#444">תעודה זו מוענקת ל:</div>
+<div class="t fit" id="oName" data-max="13" style="top:104mm;font-weight:bold;color:#245a2c"></div><div style="position:absolute;top:122mm;left:78mm;width:141mm;height:.35mm;background:#aaa"></div>
+<div class="t" style="top:125mm;font-size:5.3mm;color:#444">מס׳ ת.ז: <span id="oTz" dir="ltr"></span></div><div class="t" style="top:134.5mm;font-size:5.3mm;color:#444">על סיום מוצלח של לימודי התעודה</div>
+<div class="t fit" id="oHe" data-max="11.5" style="top:143mm;font-weight:bold;color:#b8861f"></div><div class="t fit" id="oEn" dir="ltr" data-max="7" style="top:158mm;font-weight:bold;color:#b8861f"></div>
+<div class="t" id="oDate" style="top:173mm;font:bold 5.2mm Arial;color:#333"></div>
+<div style="position:absolute;top:188mm;left:43mm;width:61mm;border-top:.35mm solid #999;padding-top:1mm;font-size:4.2mm">חיים אטקין, בית שמאי®</div><div style="position:absolute;top:189.3mm;right:52mm;font-size:4mm;color:#777">מס׳ תעודה: <span id="oNo"></span></div></div>
+</div>
+<script>(function(){var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search),bad=function(){$('wait').textContent='התעודה לא נמצאה. אפשר לפנות אלינו: office@betshamay.co.il'};
+function fit(e){var s=+e.dataset.max;e.style.fontSize=s+'mm';while(e.scrollWidth>e.clientWidth&&s>3){s-=.25;e.style.fontSize=s+'mm'}}
+if(!q.get('id')||!q.get('t'))return bad();
+fetch('https://www.insure.co.il/api/senior-tasks/'+encodeURIComponent(q.get('id'))+'?t='+encodeURIComponent(q.get('t'))).then(function(r){return r.json()}).then(function(j){var c=j.certificate;if(!c)return bad();
+$('oName').textContent=c.name;$('oTz').textContent=c.id_number;$('oHe').textContent=c.course;$('oEn').textContent='Advanced Appraisal Program: Senior Appraiser and Certified VDAi™';$('oNo').textContent=c.no;$('oNo').dir='ltr';
+var o={timeZone:'Asia/Jerusalem'},d=new Date(c.date),p=function(x){return d.toLocaleDateString('he-IL',Object.assign({},o,x))};$('oDate').textContent='אשר ניתנה ביום '+p({day:'numeric'})+' בחודש '+p({month:'long'})+' שנת '+p({year:'numeric'});
+document.title='תעודה '+c.name;$('wait').hidden=true;$('f').hidden=false;$('wrap').hidden=false;document.querySelectorAll('.fit').forEach(fit)}).catch(bad)})()</script></body></html>

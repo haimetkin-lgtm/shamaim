@@ -375,7 +375,11 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
           var lines = ['התשלום התקבל והחברות הופעלה, ברוכים הבאים!', 'מסלול: ' + res.j.plan_name + '. תוקף עד ' + dmy(res.j.expires_on) + '.', 'תעודת החבר נשלחה גם למייל שלכם.'];
           var links = [{ href: res.j.cert_url, text: 'תעודת חבר לשנת ' + res.j.cert_year + ' (להדפסה או שמירה כ-PDF)' }];
           if (res.j.card_token) { lines.push('המסלול כולל כרטיס חבר ושרוך: נשמח לכתובת מגורים ולתמונה.'); links.push({ href: 'https://betshamay.co.il/membership/card/?t=' + res.j.card_token, text: 'מילוי כתובת והעלאת תמונה לכרטיס' }); }
-          if (res.j.course_code) { lines.push('רכשת את קורס שמאי בכיר דרך חברות בבית שמאי. הקורס כבר שולם.'); lines.push('הקוד האישי שלך: ' + res.j.course_code + '. בעמוד הקורס לוחצים "לתשלום", אחר כך "הוספת קופון", ומקלידים אותו. הקוד נשלח גם למייל.'); links.unshift({ href: res.j.course_url, text: 'לכניסה לקורס שמאי בכיר' }); }
+          if (res.j.course_code) {
+            lines.push('', 'רכשת את קורס שמאים מתקדם לתואר שמאי בכיר ומוסמך ™VDAi דרך חברות בבית שמאי. הקורס כבר שולם.', 'הקוד שלך: ' + res.j.course_code, 'איך נכנסים לקורס:',
+              '1. לוחצים על הקישור "לכניסה לקורס" שמופיע כאן למטה, ובעמוד הקורס לוחצים "לתשלום".', '2. מתחת לסכום לוחצים "הוספת קופון", מקלידים את הקוד ולוחצים "הוספה". הסכום יורד ל-0 ₪.', '3. ממלאים פרטים ומשלימים את ההזמנה בסכום 0 ₪.', 'הקוד וההסבר נשלחו גם למייל שלכם.');
+            links.unshift({ href: res.j.course_url, text: 'לכניסה לקורס' });
+          }
           showDone(lines, links); return;
         }
         if (res.ok && res.j.status === 'pending_confirmation') { showDone(['ההזמנה התקבלה וממתינה לאישור התשלום.', 'כשנאשר את התשלום, החברות תופעל ותעודת החבר תישלח למייל.'], []); return; }

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הגשת מטלות לתעודת שמאי בכיר ומוסמך ™VDAi | בית שמאי®</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../logo-seal.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#3a7d3e; --green-dark:#2a5c2e; --gold:#c8962a; --gold-light:#e8b84b; --dark:#1c2526; --gray:#f4f6f4; --text:#2d2d2d; --muted:#666; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Assistant', sans-serif; color: var(--text); background: #fff; font-size: 17px; line-height: 1.7; }
+  a { color: inherit; }
+  .container { max-width: 1040px; margin: 0 auto; }
+  section { padding: 60px 40px; }
+  nav { position: sticky; top: 0; z-index: 99; background: var(--dark); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 40px; box-shadow: 0 2px 12px rgba(0,0,0,.4); }
+  nav img { height: 60px; }
+  nav .back { color: var(--gold-light); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .hero { background: linear-gradient(135deg, #0d1517 0%, #16262a 55%, #1f3a33 100%); color: #fff; text-align: center; padding: 64px 40px 56px; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; line-height: 1.25; margin-bottom: 12px; }
+  .hero h1 span { color: var(--gold-light); }
+  .hero p { font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: #cfe0d2; max-width: 720px; margin: 0 auto; }
+  h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); font-weight: 800; margin-bottom: 14px; color: var(--dark); }
+  .gray { background: var(--gray); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px,100%), 1fr)); gap: 22px; }
+  .card { background: #fff; border: 1px solid #e1e8e1; border-top: 4px solid var(--gold); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; transition: transform .15s; }
+  .card:hover { transform: translateY(-3px); }
+  .card img { width: 100%; aspect-ratio: 1200/630; object-fit: cover; background: #e9efe9; }
+  .card .b { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .card .k { color: var(--gold); font-weight: 800; font-size: 14px; }
+  .card h3 { font-size: 1.25rem; font-weight: 800; color: var(--dark); line-height: 1.35; }
+  .card .m { color: var(--muted); font-size: 15px; }
+  .card .p { margin-top: auto; font-weight: 800; color: var(--green-dark); }
+  .empty { background: #fff; border: 1px dashed #c9d6c9; border-radius: 14px; padding: 34px; text-align: center; color: var(--muted); }
+  .detail { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  .detail img.poster { width: 100%; max-width: 760px; border-radius: 14px; border: 1px solid #e1e8e1; }
+  .detail .desc { white-space: pre-line; color: #333; max-width: 760px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0 18px; }
+  .fact { background: var(--gray); border-radius: 12px; padding: 10px 18px; font-weight: 700; }
+  .fact small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+  .reg { background: var(--dark); color: #fff; }
+  .reg h2 { color: #fff; }
+  form { background: rgba(255,255,255,.08); border-radius: 14px; padding: 32px; max-width: 560px; }
+  label { display: block; font-size: 14px; font-weight: 600; margin: 0 0 6px; color: #c8dbc9; }
+  .row { margin-bottom: 16px; }
+  input[type=text], input[type=tel], input[type=email] { width: 100%; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.1); color: #fff; font-size: 16px; font-family: inherit; }
+  input:focus, .btn:focus-visible, a:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 2px; }
+  .ltr { direction: ltr; text-align: right; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #dbe8dc; margin-bottom: 18px; }
+  .check input { width: 20px; height: 20px; margin-top: 3px; flex: 0 0 auto; }
+  .price-line { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid rgba(255,255,255,.2); padding-top: 14px; margin-bottom: 18px; font-weight: 800; }
+  .price-line b { font-size: 1.6rem; color: var(--gold-light); }
+  .price-line small { display: block; font-weight: 400; color: #9fb7a3; font-size: 13px; }
+  .btn { display: inline-block; background: var(--gold); color: #fff; font-weight: 800; font-size: 18px; border-radius: 10px; padding: 16px 40px; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; width: 100%; text-align: center; }
+  .btn:hover { background: var(--gold-light); }
+  .btn[disabled] { opacity: .6; cursor: default; }
+  .msg { border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; font-weight: 600; max-width: 560px; }
+  .msg.err { background: rgba(220,60,60,.18); border: 1px solid rgba(220,60,60,.5); color: #ffd6d6; }
+  .msg.ok { background: rgba(58,125,62,.25); border: 1px solid rgba(90,173,95,.6); color: #e4f6e5; }
+  .msg a { color: var(--gold-light); }
+  .small { font-size: 13px; color: #9fb7a3; margin-top: 12px; text-align: center; }
+  .opts { display: grid; gap: 10px; }
+  .opt { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 600; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 10px; padding: 12px 14px; cursor: pointer; margin: 0; }
+  .opt input { width: 20px; height: 20px; margin-top: 3px; flex: 0 0 auto; }
+  .opt:has(input:checked) { border-color: var(--gold-light); background: rgba(232,184,75,.14); }
+  .hp { position: absolute; right: 0; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+  footer { background: var(--dark); color: #8a9e8b; padding: 36px 40px; text-align: center; font-size: 14px; }
+  footer a { color: var(--gold-light); text-decoration: none; }
+  [hidden] { display: none !important; }
+  @media (max-width: 640px) { section { padding: 44px 20px; } nav { padding: 8px 16px; } nav img { height: 46px; } nav .back { display: none; } .hero { padding: 48px 20px 42px; } form { padding: 22px 18px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  textarea { width: 100%; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.1); color: #fff; font-size: 16px; font-family: inherit; min-height: 90px; }
+  input[type=file] { width: 100%; color: #fff; font-size: 15px; }
+  .preview { max-width: 180px; max-height: 180px; border-radius: 10px; margin-top: 10px; border: 2px solid var(--gold-light); }
+  fieldset { border: 0; margin: 0 0 26px; padding: 0; }
+  legend { font-size: 1.3rem; font-weight: 800; color: var(--gold-light); margin-bottom: 12px; padding: 0; }
+  form { max-width: 760px; }
+  .steps { max-width: 760px; padding-right: 22px; }
+  .steps li { margin-bottom: 8px; }
+  .steps a { color: var(--green-dark); font-weight: 700; }
+  .file { border: 1px dashed rgba(255,255,255,.35); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .file small { display: block; color: #9fb7a3; margin-top: 4px; }
+  .bad { border-color: #ff9a9a !important; }
+  .mod { margin-bottom: 10px; }
+  textarea::placeholder { color: #9fb7a3; }
+  .note { white-space: pre-line; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="../" aria-label="בית שמאי® - לדף הבית"><img src="../logo-beit-shamay-school.png" alt="בית שמאי®"></a>
+  <a class="back" href="../">‹ חזרה לאתר</a>
+</nav>
+<header class="hero">
+  <h1>הגשת מטלות <span>לתעודה</span></h1>
+  <p>קורס שמאים מתקדם לתואר שמאי בכיר ומוסמך ™VDAi</p>
+</header>
+<section id="intro">
+  <div class="container">
+    <h2>מה מכינים לפני ההגשה</h2>
+    <ol class="steps">
+      <li>משלימים את כל מערך השיעורים.</li>
+      <li>מפיקים שומת נזקי מים אחת <a href="https://vda-water-damage.lovable.app/" target="_blank" rel="noopener">בכלי VDA לנזקי מים</a>.</li>
+      <li>מפיקים שומת נזקי מלחמה אחת <a href="https://wardamageassessment.lovable.app/" target="_blank" rel="noopener">בכלי VDA לנזקי מלחמה</a>.</li>
+      <li>מגישים כאן: שתי השומות, ולכל אחת כמה שורות על מה שבדקתם ותיקנתם.</li>
+    </ol>
+    <p class="steps" style="padding:0">מוחקים מהקבצים שמות, כתובות ופרטים מזהים של לקוחות. אחרי ההגשה בית שמאי בודק, והתעודה מגיעה אליכם במייל.</p>
+  </div>
+</section>
+<section class="reg">
+  <div class="container">
+    <div id="msgBox" hidden role="status" tabindex="-1"></div>
+    <form id="f" novalidate>
+      <div class="hp" aria-hidden="true"><label for="website">אל תמלאו שדה זה</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <fieldset><legend>הפרטים שלכם</legend>
+        <div class="row"><label for="full_name">שם מלא, כפי שיופיע בתעודה *</label><input id="full_name" type="text" autocomplete="name" maxlength="120"></div>
+        <div class="row"><label for="id_number">מספר תעודת זהות, יופיע בתעודה *</label><input id="id_number" class="ltr" type="text" inputmode="numeric" maxlength="9"></div>
+        <div class="row"><label for="email">מייל לקבלת התעודה *</label><input id="email" class="ltr" type="email" autocomplete="email"></div>
+        <div class="row"><label for="tool_email">המייל שאיתו עבדתם בכלי VDA (רק אם הוא שונה)</label><input id="tool_email" class="ltr" type="email"></div>
+      </fieldset>
+      <fieldset><legend>מטלה 1: שומת נזקי מים</legend>
+        <div class="file"><label for="water_report">השומה שהפקתם בכלי, PDF או Word, עד 20MB *</label><input id="water_report" type="file" accept=".pdf,.docx"><small id="water_report_kept" hidden></small></div>
+        <div class="row"><label for="water_review">דף בקרה: מה המערכת קבעה, מה בדקתם, מה תיקנתם ולמה *</label><textarea id="water_review" maxlength="6000" style="min-height:150px" placeholder="לדוגמה: המערכת קבעה 20 מ&quot;ר ריצוף. מדדתי 14. תיקנתי, כי זווית הצילום הטעתה."></textarea></div>
+      </fieldset>
+      <fieldset><legend>מטלה 2: שומת נזקי מלחמה</legend>
+        <div class="file"><label for="war_report">השומה שהפקתם בכלי, PDF או Word, עד 20MB *</label><input id="war_report" type="file" accept=".pdf,.docx"><small id="war_report_kept" hidden></small></div>
+        <div class="row"><label for="war_review">דף בקרה: מה המערכת קבעה, מה בדקתם, מה תיקנתם ולמה *</label><textarea id="war_review" maxlength="6000" style="min-height:150px" placeholder="לדוגמה: המערכת קבעה 20 מ&quot;ר ריצוף. מדדתי 14. תיקנתי, כי זווית הצילום הטעתה."></textarea></div>
+      </fieldset>
+      <fieldset><legend>השלמתי את המודולים</legend>
+        <label class="check mod" for="module_0"><input id="module_0" type="checkbox"><span>1. השמאי הבכיר: תפקיד, סמכות ואחריות</span></label>
+        <label class="check mod" for="module_1"><input id="module_1" type="checkbox"><span>2. חוות דעת בכירה ועדות בבית המשפט</span></label>
+        <label class="check mod" for="module_2"><input id="module_2" type="checkbox"><span>3. ביקורת על דוחות של אחרים</span></label>
+        <label class="check mod" for="module_3"><input id="module_3" type="checkbox"><span>4. תכנון, היתר, בית משותף וזהות הנכס</span></label>
+        <label class="check mod" for="module_4"><input id="module_4" type="checkbox"><span>5. מתודולוגיית "למה": סיבתיות ופורנזיקה</span></label>
+        <label class="check mod" for="module_5"><input id="module_5" type="checkbox"><span>6. כתב כמויות, והקו בין נזק לשיפור</span></label>
+        <label class="check mod" for="module_6"><input id="module_6" type="checkbox"><span>7. לקרוא פוליסה כמו מומחה</span></label>
+        <label class="check mod" for="module_7"><input id="module_7" type="checkbox"><span>8. בינה מלאכותית ושמאות חזותית</span></label>
+        <label class="check mod" for="module_8"><input id="module_8" type="checkbox"><span>9. מפות, מאגרים וזיהוי מתקדם</span></label>
+        <label class="check mod" for="module_9"><input id="module_9" type="checkbox"><span>10. בין שתי חוות דעת: בוררות והכרעה</span></label>
+        <label class="check mod" for="module_10"><input id="module_10" type="checkbox"><span>11. נזקי מים לעומק, איטום וירידת ערך</span></label>
+        <label class="check mod" for="module_11"><input id="module_11" type="checkbox"><span>12. נכסים מורכבים: מפעל, מבנה ציבור, קרקע מזוהמת</span></label>
+        <label class="check mod" for="module_12"><input id="module_12" type="checkbox"><span>13. פרקטיקום: תיק אחד מההתחלה ועד החקירה</span></label>
+        <label class="check mod" for="module_13"><input id="module_13" type="checkbox"><span>14. בילדר: לבנות כלי למשרד שלך</span></label>
+        <label class="check mod" for="module_14"><input id="module_14" type="checkbox"><span>15. הסמכת ™VDA והצעד הבא</span></label>
+      </fieldset>
+      <label class="check" for="declared"><input id="declared" type="checkbox"><span>השלמתי את כל מערך השיעורים, השומות והבדיקה הן עבודה שלי, ואין בקבצים פרטים מזהים של לקוחות.</span></label>
+      <label class="check" for="terms"><input id="terms" type="checkbox"><span>קראתי ואני מסכים/ה ל<a href="../terms/" target="_blank" rel="noopener">תנאי השימוש</a> ול<a href="../privacy/" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</span></label>
+      <div id="err" class="msg err" hidden role="alert"></div>
+      <button type="submit" class="btn" id="btn">הגשה לבדיקה</button>
+    </form>
+  </div>
+</section>
+<footer>
+  <p>בית שמאי®, בית הספר לפרקטיקה שמאית &nbsp;|&nbsp; <a href="mailto:office@betshamay.co.il">office@betshamay.co.il</a> &nbsp;|&nbsp; <a href="https://wa.me/972523728828">וואטסאפ 052-3728828</a> &nbsp;|&nbsp; <a href="../">לאתר הראשי</a></p>
+  <div class="ip-note" style="margin:22px auto 0; max-width:780px; border-top:4px solid #c8962a; padding-top:16px; color:#f3f4f6; font-size:14px; line-height:1.75;">
+    <p style="color:#e8b84b; font-weight:800; font-size:16px; margin-bottom:8px;">© קניין רוחני (IP) מוגן</p>
+    <p style="font-weight:600;">© כל זכויות היוצרים והקניין הרוחני (IP) באתר זה, בתכניו, בתוכניות הלימוד, במבנה, בלוגיקה ובדרך פעולתם, ככל שהם מוגנים בדין, שמורות לחיים אטקין ו/או לבית שמאי®. העתקה, שיבוט, חיקוי או גזירה שלהם ללא הרשאה בכתב עשויים להוות נטילה שלא כדין והפרת זכויות קניין רוחני, וניתן לנקוט בגינם הליכים לפי הדין. השימוש באתר מהווה הכרה בזכויות אלה.</p>
+    <p style="margin-top:8px;"><a href="../terms/" style="color:#fff; font-weight:700; text-decoration:underline;">תנאי שימוש</a> &nbsp;|&nbsp; <a href="../privacy/" style="color:#fff; font-weight:700; text-decoration:underline;">מדיניות פרטיות</a></p>
+  </div>
+</footer>
+<script>
+(function () {
+  var API = 'https://www.insure.co.il', N = 15, KEYS = ['water_report', 'war_report'], TEXT = ['full_name', 'id_number', 'email', 'tool_email', 'water_review', 'war_review'];
+  var HELP = ' אפשר לפנות אלינו בוואטסאפ 052-3728828.', STORE = 'senior_tasks_draft';
+  var ERR = { full_name: 'יש למלא שם מלא.', id_number: 'מספר תעודת הזהות אינו תקין.', email: 'כתובת המייל אינה תקינה.', tool_email: 'המייל של כלי VDA אינו תקין.', water_review: 'דף הבקרה לשומת המים קצר מדי. כמה שורות: מה המערכת קבעה, מה תיקנתם ולמה.', war_review: 'דף הבקרה לשומת המלחמה קצר מדי. כמה שורות: מה המערכת קבעה, מה תיקנתם ולמה.', declared: 'יש לאשר את ההצהרה.', terms: 'יש לאשר את תנאי השימוש.' };
+  function $(id) { return document.getElementById(id); }
+  var qs = new URLSearchParams(location.search), prev = null, kept = {};
+  function box(text, ok) { var b = $('msgBox'); b.hidden = false; b.className = 'msg note ' + (ok ? 'ok' : 'err'); b.textContent = text; }
+  function api(path, body) {
+    return fetch(API + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined)
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); });
+  }
+  function fill(v) { TEXT.forEach(function (k) { if (v[k]) $(k).value = v[k]; }); (v.modules || []).forEach(function (t, i) { if ($('module_' + i)) $('module_' + i).checked = t === true; }); }
+  function values() { var v = { modules: [] }; TEXT.forEach(function (k) { v[k] = $(k).value.trim(); }); for (var i = 0; i < N; i++) v.modules.push($('module_' + i).checked); return v; }
+
+  if (qs.get('id') && qs.get('t')) {
+    $('f').hidden = true; box('טוען את ההגשה...', true);
+    api('/api/senior-tasks/' + encodeURIComponent(qs.get('id')) + '?t=' + encodeURIComponent(qs.get('t'))).then(function (r) {
+      if (r.ok && r.j.status === 'returned') {
+        prev = { id: qs.get('id'), token: qs.get('t') }; r.j.form.modules = Array(N).fill(true); fill(r.j.form); $('f').hidden = false; $('intro').hidden = true;
+        KEYS.forEach(function (k) { kept[k] = true; var s = $(k + '_kept'); s.hidden = false; s.textContent = 'הקובץ הקודם שמור: ' + r.j.files[k] + '. בוחרים קובץ חדש רק אם צריך להחליף.'; });
+        box('מה צריך לתקן:\n' + r.j.note, true);
+      } else if (r.ok && r.j.status === 'submitted') box('ההגשה התקבלה ונמצאת בבדיקה. נעדכן אתכם במייל.', true);
+      else if (r.ok && r.j.status === 'approved') location.replace('certificate/' + location.search);
+      else box('הקישור אינו תקין.' + HELP, false);
+    }).catch(function () { box('לא הצלחנו לטעון. נסו שוב בעוד רגע.', false); });
+  } else {
+    try { fill(JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) {}
+    $('f').addEventListener('input', function () { try { var v = values(); delete v.id_number; localStorage.setItem(STORE, JSON.stringify(v)); } catch (e) {} });
+  }
+
+  function fail(id, text) {
+    var e = $('err'), btn = $('btn'); e.textContent = text; e.hidden = false; btn.disabled = false; btn.textContent = 'הגשה לבדיקה';
+    var el = id && $(id); if (el) { el.classList.add('bad'); el.focus(); el.scrollIntoView({ block: 'center' }); } else e.scrollIntoView({ block: 'center' });
+  }
+  function fieldText(f) { return ERR[f] || (/^module_/.test(f) ? 'יש להשלים ולסמן את כל 15 המודולים.' : KEYS.indexOf(f) >= 0 ? 'חסר קובץ תקין: ' + document.querySelector('label[for=' + f + ']').textContent.replace(' *', '') + '. PDF או Word, עד 20MB.' : 'אחד הפרטים אינו תקין.'); }
+
+  $('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    $('err').hidden = true; document.querySelectorAll('.bad').forEach(function (b) { b.classList.remove('bad'); });
+    var v = values(), files = {}, i, k;
+    if (v.full_name.length < 2) return fail('full_name', ERR.full_name);
+    if (!/^\d{5,9}$/.test(v.id_number)) return fail('id_number', ERR.id_number);
+    if (!/^\S+@\S+\.\S+$/.test(v.email)) return fail('email', ERR.email);
+    for (i = 0; i < KEYS.length; i++) {
+      k = KEYS[i]; var f = $(k).files[0];
+      if (!f && kept[k]) continue;
+      if (!f || !/\.(pdf|docx)$/i.test(f.name) || !f.size || f.size > 20 * 1024 * 1024) return fail(k, fieldText(k));
+      files[k] = { name: f.name, size: f.size };
+    }
+    if (v.water_review.length < 100) return fail('water_review', ERR.water_review);
+    if (v.war_review.length < 100) return fail('war_review', ERR.war_review);
+    for (i = 0; i < N; i++) if (!v.modules[i]) return fail('module_' + i, fieldText('module_' + i));
+    if (!$('declared').checked) return fail('declared', ERR.declared);
+    if (!$('terms').checked) return fail('terms', ERR.terms);
+    v.files = files; v.declared = true; v.website = $('website').value; if (prev) v.prev = prev;
+    var btn = $('btn'); btn.disabled = true; btn.textContent = 'בודק את הפרטים...';
+    api('/api/senior-tasks', v).then(function (r) {
+      if (!r.ok) return fail(r.j.field, r.j.field ? fieldText(r.j.field) : r.j.error === 'too_many' ? 'הוגשו היום יותר מדי הגשות. נסו שוב מחר.' + HELP : 'ההגשה לא נשלחה.' + HELP);
+      var names = Object.keys(r.j.uploads), done = 0;
+      return names.reduce(function (p, key) {
+        return p.then(function () {
+          btn.textContent = 'מעלה קובץ ' + (++done) + ' מתוך ' + names.length + '...';
+          var file = $(key).files[0];
+          return fetch(r.j.uploads[key], { method: 'PUT', headers: { 'Content-Type': /\.pdf$/i.test(file.name) ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }, body: file }).then(function (u) { if (!u.ok) throw new Error('upload'); });
+        });
+      }, Promise.resolve()).then(function () {
+        btn.textContent = 'מסיים...';
+        return api('/api/senior-tasks/' + r.j.id, { token: r.j.token });
+      }).then(function (d) {
+        if (!d.ok) return fail(d.j.field, 'אחד הקבצים לא הגיע. נסו להגיש שוב.' + HELP);
+        try { localStorage.removeItem(STORE); } catch (e) {}
+        $('f').hidden = true; $('intro').hidden = true;
+        box('ההגשה התקבלה, תודה!\nשלחנו אישור למייל שלכם. נבדוק את השומות ונעדכן: אישור עם התעודה, או הערות לתיקון.', true); $('msgBox').focus(); $('msgBox').scrollIntoView({ block: 'center' });
+      });
+    }).catch(function () { fail(null, 'אירעה תקלה בשליחה. הטקסט שמור, נסו שוב.' + HELP); });
+  });
+})();
+</script>
+</body>
+</html>
