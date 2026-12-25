@@ -102,7 +102,7 @@
   <div class="container">
     <h2>מה מכינים לפני ההגשה</h2>
     <ol class="steps">
-      <li>משלימים את כל מערך השיעורים.</li>
+      <li>משלימים את מערך השיעורים. מי שכבר שמאי מצהיר כאן שלמד לימודי שמאות בסיסיים, ומדלג על קורס הבסיס.</li>
       <li>מפיקים שומת נזקי מים אחת <a href="https://vda-water-damage.lovable.app/" target="_blank" rel="noopener">בכלי VDA לנזקי מים</a>.</li>
       <li>מפיקים שומת נזקי מלחמה אחת <a href="https://wardamageassessment.lovable.app/" target="_blank" rel="noopener">בכלי VDA לנזקי מלחמה</a>.</li>
       <li>מגישים כאן: שתי השומות, ולכל אחת כמה שורות על מה שבדקתם ותיקנתם.</li>
@@ -146,7 +146,13 @@
         <label class="check mod" for="module_13"><input id="module_13" type="checkbox"><span>14. בילדר: לבנות כלי למשרד שלך</span></label>
         <label class="check mod" for="module_14"><input id="module_14" type="checkbox"><span>15. הסמכת ™VDA והצעד הבא</span></label>
       </fieldset>
-      <label class="check" for="declared"><input id="declared" type="checkbox"><span>השלמתי את כל מערך השיעורים, השומות והבדיקה הן עבודה שלי, ואין בקבצים פרטים מזהים של לקוחות.</span></label>
+      <fieldset id="basic" tabindex="-1"><legend>קורס הבסיס</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="basic" value="declared"><span>אני שמאי/ת. אני מצהיר/ה שלמדתי לימודי שמאות בסיסיים, ולכן דילגתי על קורס הבסיס.</span></label>
+          <label class="opt"><input type="radio" name="basic" value="completed"><span>השלמתי את קורס הבסיס שכלול במסלול.</span></label>
+        </div>
+      </fieldset>
+      <label class="check" for="declared"><input id="declared" type="checkbox"><span>השלמתי את 15 המודולים, השומות והבדיקה הן עבודה שלי, ואין בקבצים פרטים מזהים של לקוחות.</span></label>
       <label class="check" for="terms"><input id="terms" type="checkbox"><span>קראתי ואני מסכים/ה ל<a href="../terms/" target="_blank" rel="noopener">תנאי השימוש</a> ול<a href="../privacy/" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</span></label>
       <div id="err" class="msg err" hidden role="alert"></div>
       <button type="submit" class="btn" id="btn">הגשה לבדיקה</button>
@@ -165,7 +171,7 @@
 (function () {
   var API = 'https://www.insure.co.il', N = 15, KEYS = ['water_report', 'war_report'], TEXT = ['full_name', 'id_number', 'email', 'tool_email', 'water_review', 'war_review'];
   var HELP = ' אפשר לפנות אלינו בוואטסאפ 052-3728828.', STORE = 'senior_tasks_draft';
-  var ERR = { full_name: 'יש למלא שם מלא.', id_number: 'מספר תעודת הזהות אינו תקין.', email: 'כתובת המייל אינה תקינה.', tool_email: 'המייל של כלי VDA אינו תקין.', water_review: 'דף הבקרה לשומת המים קצר מדי. כמה שורות: מה המערכת קבעה, מה תיקנתם ולמה.', war_review: 'דף הבקרה לשומת המלחמה קצר מדי. כמה שורות: מה המערכת קבעה, מה תיקנתם ולמה.', declared: 'יש לאשר את ההצהרה.', terms: 'יש לאשר את תנאי השימוש.' };
+  var ERR = { full_name: 'יש למלא שם מלא.', id_number: 'מספר תעודת הזהות אינו תקין.', email: 'כתובת המייל אינה תקינה.', tool_email: 'המייל של כלי VDA אינו תקין.', water_review: 'דף הבקרה לשומת המים קצר מדי. כמה שורות: מה המערכת קבעה, מה תיקנתם ולמה.', war_review: 'דף הבקרה לשומת המלחמה קצר מדי. כמה שורות: מה המערכת קבעה, מה תיקנתם ולמה.', basic: 'יש לסמן: הצהרת שמאי, או השלמת קורס הבסיס.', declared: 'יש לאשר את ההצהרה.', terms: 'יש לאשר את תנאי השימוש.' };
   function $(id) { return document.getElementById(id); }
   var qs = new URLSearchParams(location.search), prev = null, kept = {};
   function box(text, ok) { var b = $('msgBox'); b.hidden = false; b.className = 'msg note ' + (ok ? 'ok' : 'err'); b.textContent = text; }
@@ -173,8 +179,9 @@
     return fetch(API + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined)
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); });
   }
-  function fill(v) { TEXT.forEach(function (k) { if (v[k]) $(k).value = v[k]; }); (v.modules || []).forEach(function (t, i) { if ($('module_' + i)) $('module_' + i).checked = t === true; }); }
-  function values() { var v = { modules: [] }; TEXT.forEach(function (k) { v[k] = $(k).value.trim(); }); for (var i = 0; i < N; i++) v.modules.push($('module_' + i).checked); return v; }
+  function basic() { var b = document.querySelector('input[name=basic]:checked'); return b ? b.value : ''; }
+  function fill(v) { var b = v.basic && document.querySelector('input[name=basic][value="' + v.basic + '"]'); if (b) b.checked = true; TEXT.forEach(function (k) { if (v[k]) $(k).value = v[k]; }); (v.modules || []).forEach(function (t, i) { if ($('module_' + i)) $('module_' + i).checked = t === true; }); }
+  function values() { var v = { modules: [], basic: basic() }; TEXT.forEach(function (k) { v[k] = $(k).value.trim(); }); for (var i = 0; i < N; i++) v.modules.push($('module_' + i).checked); return v; }
 
   if (qs.get('id') && qs.get('t')) {
     $('f').hidden = true; box('טוען את ההגשה...', true);
@@ -214,6 +221,7 @@
     if (v.water_review.length < 100) return fail('water_review', ERR.water_review);
     if (v.war_review.length < 100) return fail('war_review', ERR.war_review);
     for (i = 0; i < N; i++) if (!v.modules[i]) return fail('module_' + i, fieldText('module_' + i));
+    if (!v.basic) return fail('basic', ERR.basic);
     if (!$('declared').checked) return fail('declared', ERR.declared);
     if (!$('terms').checked) return fail('terms', ERR.terms);
     v.files = files; v.declared = true; v.website = $('website').value; if (prev) v.prev = prev;
