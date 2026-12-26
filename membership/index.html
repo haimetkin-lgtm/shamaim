@@ -310,8 +310,13 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
     perks.forEach(function (k) {
       var row = el('div', 'perk');
       row.appendChild(el('b', null, k.title));
+      if (k.value_nis) {
+        total += k.value_nis;
+        var val = el('span', 'val', 'מחיר מקורי: ');
+        val.appendChild(el(k.discount ? 's' : 'span', null, k.value_nis.toLocaleString('he-IL') + ' ₪'));
+        row.appendChild(val);
+      }
       if (k.discount) row.appendChild(el('span', 'off', k.discount));
-      if (k.value_nis) { total += k.value_nis; row.appendChild(el('span', 'val', 'שווי: ' + k.value_nis.toLocaleString('he-IL') + ' ₪')); }
       if (safeHref(k.url)) { var a = el('a', null, 'לצפייה במוצר ←'); a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; row.appendChild(a); }
       box.appendChild(row);
     });
