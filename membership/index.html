@@ -304,14 +304,23 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAudience(); });
 
   // הטבות מיוחדות שהוגדרו באדמין. קוד הקופון לא מגיע לדף, הוא נשלח במייל
+  // כמה הרוכש חוסך בפועל בהטבה: לפי המחיר המקורי וסוג ההנחה
+  function savingOf(k) {
+    var full = k.value_nis || 0, m;
+    if (k.discount === 'חינם') return full;
+    if ((m = /^(\d{1,2})% הנחה$/.exec(k.discount))) return Math.round(full * m[1] / 100);
+    if ((m = /^במחיר של ([\d,]+) ₪$/.exec(k.discount))) return Math.max(0, full && full - Number(m[1].replace(/,/g, '')));
+    return 0;
+  }
+
   function perksBox(perks) {
     var box = el('div', 'perks'), total = 0;
     box.appendChild(el('strong', null, '🎁 הטבות מיוחדות למצטרפים'));
     perks.forEach(function (k) {
+      total += savingOf(k);
       var row = el('div', 'perk');
       row.appendChild(el('b', null, k.title));
       if (k.value_nis) {
-        total += k.value_nis;
         var val = el('span', 'val', 'מחיר מקורי: ');
         val.appendChild(el(k.discount ? 's' : 'span', null, k.value_nis.toLocaleString('he-IL') + ' ₪'));
         row.appendChild(val);
@@ -320,7 +329,7 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
       if (safeHref(k.url)) { var a = el('a', null, 'לצפייה במוצר ←'); a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; row.appendChild(a); }
       box.appendChild(row);
     });
-    if (total) box.appendChild(el('div', 'total', 'שווי ההטבות: ' + total.toLocaleString('he-IL') + ' ₪'));
+    if (total) box.appendChild(el('div', 'total', 'החיסכון שלך: ' + total.toLocaleString('he-IL') + ' ₪'));
     box.appendChild(el('small', null, 'הפרטים למימוש נשלחים במייל אחרי ההצטרפות'));
     return box;
   }
