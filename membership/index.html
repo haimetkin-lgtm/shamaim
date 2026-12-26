@@ -166,6 +166,16 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
   .plan .perk a { color: #8a6414; font-weight: 700; }
   .plan .perks .total { text-align: center; font-weight: 800; color: var(--green-dark); }
   .plan .perks small { text-align: center; color: var(--muted); }
+  .plan .perks .line { display: flex; gap: 6px; font-size: 14.5px; color: var(--dark); min-width: 0; }
+  .plan .perks .line span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .plan .perks .more { font-size: 14px; color: var(--muted); }
+  .plan .perks .open-perks { font: inherit; font-size: 15px; font-weight: 800; color: #7a5610; background: #fff; border: 1px solid var(--gold); border-radius: 999px; padding: 6px 16px; cursor: pointer; justify-self: center; }
+  .plan .perks { grid-template-columns: minmax(0, 1fr); }
+  .plan dialog.perks-pop { width: min(440px, calc(100vw - 24px)); max-height: 85vh; margin: auto; padding: 0; border: 2px solid var(--gold); border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.35); text-align: start; }
+  .plan dialog.perks-pop::backdrop { background: rgba(0,0,0,.55); }
+  .plan .perks-pop .perks { border: 0; border-radius: 0; margin: 0; padding: 16px; }
+  .plan .perks-pop .x { font: inherit; font-size: 22px; line-height: 1; background: none; border: 0; cursor: pointer; justify-self: end; color: var(--muted); }
+  .plan .perks-pop .btn { width: 100%; margin: 4px 0 0; }
   .faq details { background: #fff; border: 1px solid #e1e8e1; border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
   .faq summary { cursor: pointer; font-weight: 800; color: var(--dark); }
   .faq p { margin-top: 8px; color: #333; }
@@ -313,25 +323,50 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
     return 0;
   }
 
-  function perksBox(perks) {
-    var box = el('div', 'perks'), total = 0;
-    box.appendChild(el('strong', null, '🎁 הטבות מיוחדות למצטרפים'));
-    perks.forEach(function (k) {
-      total += savingOf(k);
-      var row = el('div', 'perk');
-      row.appendChild(el('b', null, k.title));
-      if (k.value_nis) {
-        var val = el('span', 'val', 'מחיר מקורי: ');
-        val.appendChild(el(k.discount ? 's' : 'span', null, k.value_nis.toLocaleString('he-IL') + ' ₪'));
-        row.appendChild(val);
-      }
-      if (k.discount) row.appendChild(el('span', 'off', k.discount));
-      if (safeHref(k.url)) { var a = el('a', null, 'לצפייה במוצר ←'); a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; row.appendChild(a); }
-      box.appendChild(row);
+  // בכרטיס תקציר בגובה קבוע, והפרטים המלאים בחלון
+  function perkRow(k) {
+    var row = el('div', 'perk');
+    row.appendChild(el('b', null, k.title));
+    if (k.value_nis) {
+      var val = el('span', 'val', 'מחיר מקורי: ');
+      val.appendChild(el(k.discount ? 's' : 'span', null, k.value_nis.toLocaleString('he-IL') + ' ₪'));
+      row.appendChild(val);
+    }
+    if (k.discount) row.appendChild(el('span', 'off', k.discount));
+    if (safeHref(k.url)) { var a = el('a', null, 'לצפייה במוצר ←'); a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; row.appendChild(a); }
+    return row;
+  }
+
+  function perksBox(p) {
+    var perks = p.perks, one = perks.length === 1;
+    var total = perks.reduce(function (sum, k) { return sum + savingOf(k); }, 0);
+    var title = one ? '🎁 הטבה מיוחדת למצטרפים' : '🎁 ' + perks.length + ' הטבות למצטרפים';
+    function totalLine() { return el('div', 'total', 'החיסכון שלך: ' + total.toLocaleString('he-IL') + ' ₪'); }
+
+    var box = el('div', 'perks');
+    box.appendChild(el('strong', null, title));
+    perks.slice(0, 3).forEach(function (k) {
+      var line = el('div', 'line', '• '); var t = el('span', null, k.title); t.title = k.title; line.appendChild(t); box.appendChild(line);
     });
-    if (total) box.appendChild(el('div', 'total', 'החיסכון שלך: ' + total.toLocaleString('he-IL') + ' ₪'));
-    box.appendChild(el('small', null, 'הפרטים למימוש נשלחים במייל אחרי ההצטרפות'));
-    return box;
+    if (perks.length > 3) box.appendChild(el('div', 'more', 'ועוד ' + (perks.length - 3)));
+    if (total) box.appendChild(totalLine());
+
+    var pop = el('dialog', 'perks-pop'); pop.setAttribute('aria-label', 'הטבות למצטרפים למסלול ' + p.name);
+    var full = el('div', 'perks');
+    var x = el('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'סגירה'); x.onclick = function () { pop.close(); }; full.appendChild(x);
+    full.appendChild(el('strong', null, title));
+    perks.forEach(function (k) { full.appendChild(perkRow(k)); });
+    if (total) full.appendChild(totalLine());
+    full.appendChild(el('small', null, 'הפרטים למימוש נשלחים במייל אחרי ההצטרפות'));
+    var go = el('button', 'btn', 'הצטרפות למסלול'); go.type = 'button'; go.onclick = function () { pop.close(); choose(p); }; full.appendChild(go);
+    pop.appendChild(full);
+    // לחיצה על הרקע הכהה סוגרת
+    pop.onclick = function (e) { if (e.target === pop) pop.close(); };
+
+    var open = el('button', 'open-perks', one ? 'לפרטי ההטבה ←' : 'לכל ההטבות ←'); open.type = 'button'; open.onclick = function () { pop.showModal(); };
+    box.appendChild(open);
+    var wrap = el('div'); wrap.appendChild(box); wrap.appendChild(pop);
+    return wrap;
   }
 
   function renderPlans() {
@@ -348,7 +383,7 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
       if (p.audience && p.audience.length) c.appendChild(audienceBox(p));
       var pr = el('div', 'price', p.price_nis.toLocaleString('he-IL') + ' ₪'); pr.appendChild(el('small', null, 'כולל מע״מ, ל-12 חודשים')); if (p.max_payments > 1) pr.appendChild(el('small', null, 'בכרטיס אשראי: עד ' + p.max_payments + ' תשלומים')); c.appendChild(pr);
       var ul = el('ul'); (p.benefits || []).forEach(function (b) { ul.appendChild(el('li', null, b)); }); c.appendChild(ul);
-      if (p.perks && p.perks.length) c.appendChild(perksBox(p.perks));
+      if (p.perks && p.perks.length) c.appendChild(perksBox(p));
       var b = el('button', 'btn', 'הצטרפות למסלול');
       if (im) { im.style.marginTop = 'auto'; b.style.marginTop = '0'; c.appendChild(im); } b.type = 'button'; b.onclick = function () { choose(p); }; c.appendChild(b);
       box.appendChild(c);
