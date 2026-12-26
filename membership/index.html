@@ -157,6 +157,15 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
   .plan li { position: relative; padding-right: 24px; }
   .plan li::before { content: '✓'; position: absolute; right: 0; color: var(--green); font-weight: 800; }
   .plan .btn { margin-top: auto; }
+  .plan .perks { background: #fbf6e9; border: 2px dashed var(--gold); border-radius: 14px; padding: 12px; display: grid; gap: 8px; margin-bottom: 8px; }
+  .plan .perks > strong { text-align: center; color: #7a5610; font-size: 16px; }
+  .plan .perk { background: #fff; border-radius: 10px; padding: 10px 12px; display: grid; gap: 4px; font-size: 14.5px; }
+  .plan .perk b { color: var(--dark); line-height: 1.4; }
+  .plan .perk .off { justify-self: start; background: var(--green-dark); color: #fff; font-size: 13px; font-weight: 800; border-radius: 999px; padding: 1px 10px; }
+  .plan .perk .val { color: var(--muted); }
+  .plan .perk a { color: #8a6414; font-weight: 700; }
+  .plan .perks .total { text-align: center; font-weight: 800; color: var(--green-dark); }
+  .plan .perks small { text-align: center; color: var(--muted); }
   .faq details { background: #fff; border: 1px solid #e1e8e1; border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
   .faq summary { cursor: pointer; font-weight: 800; color: var(--dark); }
   .faq p { margin-top: 8px; color: #333; }
@@ -294,6 +303,23 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
   document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.aud')) closeAudience(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAudience(); });
 
+  // הטבות מיוחדות שהוגדרו באדמין. קוד הקופון לא מגיע לדף, הוא נשלח במייל
+  function perksBox(perks) {
+    var box = el('div', 'perks'), total = 0;
+    box.appendChild(el('strong', null, '🎁 הטבות מיוחדות למצטרפים'));
+    perks.forEach(function (k) {
+      var row = el('div', 'perk');
+      row.appendChild(el('b', null, k.title));
+      if (k.discount) row.appendChild(el('span', 'off', k.discount));
+      if (k.value_nis) { total += k.value_nis; row.appendChild(el('span', 'val', 'שווי: ' + k.value_nis.toLocaleString('he-IL') + ' ₪')); }
+      if (safeHref(k.url)) { var a = el('a', null, 'לצפייה במוצר ←'); a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; row.appendChild(a); }
+      box.appendChild(row);
+    });
+    if (total) box.appendChild(el('div', 'total', 'שווי ההטבות: ' + total.toLocaleString('he-IL') + ' ₪'));
+    box.appendChild(el('small', null, 'הפרטים למימוש נשלחים במייל אחרי ההצטרפות'));
+    return box;
+  }
+
   function renderPlans() {
     var box = $('plans'); box.textContent = '';
     if (!plans.length) { box.appendChild(el('div', 'empty', 'מסלולי החברות יפורסמו בקרוב. לפרטים: office@betshamay.co.il')); return; }
@@ -308,6 +334,7 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
       if (p.audience && p.audience.length) c.appendChild(audienceBox(p));
       var pr = el('div', 'price', p.price_nis.toLocaleString('he-IL') + ' ₪'); pr.appendChild(el('small', null, 'כולל מע״מ, ל-12 חודשים')); if (p.max_payments > 1) pr.appendChild(el('small', null, 'בכרטיס אשראי: עד ' + p.max_payments + ' תשלומים')); c.appendChild(pr);
       var ul = el('ul'); (p.benefits || []).forEach(function (b) { ul.appendChild(el('li', null, b)); }); c.appendChild(ul);
+      if (p.perks && p.perks.length) c.appendChild(perksBox(p.perks));
       var b = el('button', 'btn', 'הצטרפות למסלול');
       if (im) { im.style.marginTop = 'auto'; b.style.marginTop = '0'; c.appendChild(im); } b.type = 'button'; b.onclick = function () { choose(p); }; c.appendChild(b);
       box.appendChild(c);
@@ -380,6 +407,7 @@ src="https://www.facebook.com/tr?id=2093059441354983&ev=PageView&noscript=1"
               '1. לוחצים על הקישור "לכניסה לקורס" שמופיע כאן למטה, ובעמוד הקורס לוחצים "לתשלום".', '2. מתחת לסכום לוחצים "הוספת קופון", מקלידים את הקוד ולוחצים "הוספה". הסכום יורד ל-0 ₪.', '3. ממלאים פרטים ומשלימים את ההזמנה בסכום 0 ₪.', 'הקוד וההסבר נשלחו גם למייל שלכם.');
             links.unshift({ href: res.j.course_url, text: 'לכניסה לקורס' });
           }
+          if (res.j.has_perks) lines.push('', 'ההטבות המיוחדות שלך וקודי הקופון נשלחו למייל.');
           showDone(lines, links); return;
         }
         if (res.ok && res.j.status === 'pending_confirmation') { showDone(['ההזמנה התקבלה וממתינה לאישור התשלום.', 'כשנאשר את התשלום, החברות תופעל ותעודת החבר תישלח למייל.'], []); return; }
