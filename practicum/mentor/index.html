@@ -64,7 +64,7 @@
       <g class="lid" fill="#e6b08a"><ellipse cx="123" cy="121" rx="13" ry="12"/><ellipse cx="177" cy="121" rx="13" ry="12"/></g>
       <g fill="none" stroke="#33423d" stroke-width="3.6"><rect x="104" y="106" width="39" height="30" rx="12"/><rect x="157" y="106" width="39" height="30" rx="12"/><path d="M143 119 q7 -5 14 0 M104 118 l-12 -4 M196 118 l12 -4"/></g>
       <path id="brow" d="M108 99 q14 -8 30 -1 M162 98 q16 -7 30 1" fill="none" stroke="#e4e8e6" stroke-width="7" stroke-linecap="round"/>
-      <path d="M84 92 C84 44 112 22 150 22 C188 22 216 44 216 92 Z" fill="#e8b84b"/><path d="M137 17 h26 q5 0 5 6 v60 h-36 v-60 q0 -6 5 -6 z" fill="#d6a234"/><path d="M104 84 C104 60 112 44 122 36 M196 84 C196 60 188 44 178 36" fill="none" stroke="#d6a234" stroke-width="5" stroke-linecap="round"/><rect x="99" y="44" width="102" height="35" rx="6" fill="#fff" stroke="#d6a234" stroke-width="1.5"/><image href="logo.png" x="103" y="46.5" width="94" height="30" preserveAspectRatio="xMidYMid meet"/><path d="M74 88 q76 -16 152 0 q5 1 4 7 q-1 6 -7 5 q-73 -14 -146 0 q-6 1 -7 -5 q-1 -6 4 -7 z" fill="#f0c763"/>
+      <path d="M84 92 C84 44 112 22 150 22 C188 22 216 44 216 92 Z" fill="#e8b84b"/><path d="M137 17 h26 q5 0 5 6 v24 q0 7 -7 7 h-22 q-7 0 -7 -7 v-24 q0 -6 5 -6 z" fill="#d6a234"/><path d="M104 84 C104 60 112 44 122 36 M196 84 C196 60 188 44 178 36" fill="none" stroke="#d6a234" stroke-width="5" stroke-linecap="round"/><image href="logo.png" x="119" y="58" width="62" height="21" preserveAspectRatio="xMidYMid meet"/><path d="M74 88 q76 -16 152 0 q5 1 4 7 q-1 6 -7 5 q-73 -14 -146 0 q-6 1 -7 -5 q-1 -6 4 -7 z" fill="#f0c763"/>
     </g>
   </svg></button>
   <div class="txt">
@@ -73,12 +73,12 @@
     <button class="go" id="go" type="button">לשמוע אותי</button>
   </div>
 </div>
-<audio id="au" src="shalom3.mp3" preload="none"></audio>
+<audio id="au" src="shalom4.mp3" preload="none"></audio>
 <script>
 (function () {
   'use strict';
   var T = ['שלום לכם!', 'אני החונך והמאמן האישי והצמוד שלכם, לכל הסטאז\'.', 'אלווה, אדריך, אסביר ואלמד אתכם.', 'יש לי ניסיון של 40 שנות שמאות רכוש, אותם אני אעביר אליכם.', 'בית שמאי! רמה אחת מעל כולם.', 'ללמוד מהטובים ביותר, כדי להיות הטוב ביותר!'];
-  var AT = [0, 1.2, 6.45, 10.05, 16.15, 21.35]; // תחילת כל משפט בהקלטה, בשניות
+  var AT = [0, 1.75, 8.2, 12.6, 20.0, 25.7]; // תחילת כל משפט בהקלטה, בשניות
   var $ = function (i) { return document.getElementById(i); }, au = $('au'), card = $('card'), mouth = $('mouth'), tongue = $('tongue'), brow = $('brow'), eyes = $('eyes'), ctx, an, buf, raf = 0, lv = 0;
   var sp = T.map(function (t) { var s = document.createElement('span'); s.textContent = t + ' '; s.className = 'on'; $('say').appendChild(s); return s; });
   function shape(v) { lv += (v - lv) * .45; mouth.setAttribute('ry', (2.5 + lv * 12).toFixed(1)); mouth.setAttribute('rx', (15 - lv * 4).toFixed(1)); tongue.setAttribute('stroke-width', lv > .3 ? 4 : 0); brow.style.transform = 'translateY(' + (-lv * 3).toFixed(1) + 'px)'; }
