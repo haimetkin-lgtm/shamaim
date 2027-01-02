@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>חדר העבודה | פרקטיקום לשמאי רכוש</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="../../logo-seal.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#2f6f4f; --green-soft:#e6f1ea; --gold:#c8962a; --gold-light:#e8b84b; --dark:#1c2526; --ink:#22302f; --muted:#5f6d6a; --line:#dbe2de; --bg:#eef1ee; --paper:#fff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: 'Assistant', Arial, sans-serif; color: var(--ink); background: var(--bg); font-size: 17px; line-height: 1.6; display: flex; flex-direction: column; min-height: 100dvh; }
+  [hidden] { display: none !important; }
+  a { color: var(--green); }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--gold-light); outline-offset: 2px; }
+  header { background: var(--dark); color: #fff; display: flex; align-items: center; gap: 18px; padding: 8px 20px; flex: 0 0 auto; }
+  header img { height: 44px; display: block; }
+  header .ttl { font-weight: 800; font-size: 1.1rem; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  header button { background: none; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 8px; padding: 6px 14px; font-size: 15px; white-space: nowrap; }
+  .bar { height: 6px; background: #33403f; flex: 0 0 auto; } .bar i { display: block; height: 100%; background: var(--gold-light); width: 0; transition: width .5s; }
+  main { flex: 1; min-height: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 20px 60px; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+  .lead { color: var(--muted); max-width: 640px; margin-bottom: 26px; }
+  .btn { display: inline-block; background: var(--green); color: #fff; border: 0; border-radius: 9px; padding: 11px 22px; font-weight: 700; text-decoration: none; text-align: center; }
+  .btn:hover { background: #25593f; } .btn[disabled] { opacity: .55; cursor: default; }
+  .btn.gold { background: var(--gold); color: #1c2526; } .btn.ghost { background: #fff; color: var(--green); border: 1px solid var(--green); }
+  /* כניסה */
+  form.in { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 26px; max-width: 480px; }
+  form.in label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  form.in input:not([type=checkbox]) { width: 100%; padding: 11px 13px; border: 1px solid #b9c4bf; border-radius: 8px; font: inherit; }
+  .ltr { direction: ltr; text-align: right; }
+  form.in label.ck { display: flex; gap: 10px; font-weight: 400; font-size: 15px; align-items: flex-start; margin: 18px 0; } .ck input { width: 20px; height: 20px; margin-top: 3px; flex: 0 0 auto; }
+  .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+  .err { background: #fdecea; color: #8f1d14; border-radius: 8px; padding: 10px 14px; margin: 12px 0; font-weight: 600; }
+  /* רשימת תיקים */
+  .list { display: grid; gap: 10px; }
+  .row { display: grid; grid-template-columns: 54px 1fr auto; gap: 16px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; text-align: right; width: 100%; color: inherit; }
+  .row:hover { border-color: var(--green); } .row .no { font-size: 1.9rem; font-weight: 800; color: var(--gold); text-align: center; line-height: 1; } .row.done .no { color: var(--green); }
+  .row b { font-size: 1.12rem; display: block; line-height: 1.35; } .row span { color: var(--muted); font-size: 15.5px; } .row em { font-style: normal; font-weight: 700; font-size: 15px; color: var(--green); white-space: nowrap; }
+  .cert { background: #fff8e6; border: 1px solid var(--gold-light); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-weight: 700; }
+  /* חדר העבודה */
+  #desk { height: 100%; display: grid; grid-template-columns: minmax(380px, 46%) 1fr; min-height: 0; }
+  .pane { min-height: 0; display: flex; flex-direction: column; min-width: 0; }
+  .chat { background: #fff; border-left: 1px solid var(--line); }
+  .who { display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-bottom: 1px solid var(--line); flex: 0 0 auto; }
+  .who svg { width: 42px; height: 42px; flex: 0 0 auto; } .who b { display: block; line-height: 1.2; } .who small { color: var(--muted); font-size: 14px; }
+  .log { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; overscroll-behavior: contain; }
+  .m { max-width: 88%; overflow-wrap: anywhere; } .m p { margin-bottom: 8px; } .m p:last-child { margin-bottom: 0; } .m ul { padding-right: 20px; margin-bottom: 8px; }
+  .m.a { align-self: flex-start; border-right: 3px solid var(--gold-light); padding: 2px 14px 2px 0; }
+  .m.u { align-self: flex-end; background: var(--green-soft); border-radius: 12px; padding: 10px 15px; white-space: pre-wrap; }
+  .m.s { align-self: center; font-size: 15px; color: var(--green); font-weight: 700; background: none; }
+  .dots i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-left: 5px; animation: b 1.2s infinite; } .dots i:nth-child(2) { animation-delay: .2s; } .dots i:nth-child(3) { animation-delay: .4s; }
+  @keyframes b { 0%,60%,100% { opacity: .25; } 30% { opacity: 1; } }
+  .chips { display: flex; gap: 8px; padding: 0 16px 10px; flex-wrap: wrap; flex: 0 0 auto; } .chips button { background: #fff; border: 1px solid #b9c9c0; color: var(--green); border-radius: 8px; padding: 4px 12px; font-size: 15px; font-weight: 600; } .chips button:hover { background: var(--green-soft); }
+  .say { display: flex; gap: 10px; padding: 12px 16px 14px; border-top: 1px solid var(--line); align-items: flex-end; flex: 0 0 auto; }
+  .say textarea { flex: 1; resize: none; max-height: 190px; padding: 11px 13px; border: 1px solid #b9c4bf; border-radius: 10px; font: inherit; line-height: 1.45; }
+  .tabs { display: flex; gap: 4px; padding: 10px 20px 0; border-bottom: 1px solid var(--line); flex: 0 0 auto; align-items: flex-end; }
+  .tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 7px 14px; font-weight: 700; color: var(--muted); } .tabs button[aria-selected=true] { color: var(--ink); border-color: var(--gold); } .tabs .sv { margin-right: auto; font-size: 14px; color: var(--muted); padding-bottom: 8px; }
+  .body { flex: 1; overflow-y: auto; padding: 20px; overscroll-behavior: contain; }
+  .sec { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; }
+  .sec > button { width: 100%; background: none; border: 0; display: flex; align-items: center; gap: 12px; padding: 12px 16px; font-weight: 700; text-align: right; color: inherit; }
+  .sec .st { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #b9c4bf; flex: 0 0 auto; display: grid; place-items: center; font-size: 14px; line-height: 1; color: #fff; } .sec.ok .st { background: var(--green); border-color: var(--green); } .sec.ok .st::after { content: '✓'; } .sec.wip .st { border-color: var(--gold); background: linear-gradient(90deg, var(--gold) 50%, transparent 50%); }
+  .sec .in { padding: 0 16px 16px; } .sec .g { color: var(--muted); font-size: 15.5px; margin-bottom: 10px; }
+  .sec textarea { width: 100%; min-height: 110px; padding: 11px 13px; border: 1px solid #b9c4bf; border-radius: 8px; font: inherit; resize: vertical; }
+  .sec .act { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; } .sec .act .btn { padding: 8px 16px; font-size: 16px; }
+  .flash { animation: fl 1.6s; } @keyframes fl { 0% { background: #fff3cf; } 100% { background: var(--paper); } }
+  .tb { overflow-x: auto; margin-bottom: 8px; } .tb table { border-collapse: collapse; width: 100%; min-width: 560px; } .tb th { background: #e9eeeb; font-size: 14.5px; padding: 6px 8px; border: 1px solid #c8d1cc; text-align: right; } .tb td { border: 1px solid #c8d1cc; padding: 0; } .tb td textarea { border: 0; border-radius: 0; min-height: 40px; height: 40px; padding: 8px; font-size: 15.5px; resize: none; display: block; overflow: hidden; }
+  .lnk { background: none; border: 0; color: var(--green); font-weight: 700; padding: 4px 0; text-decoration: underline; }
+  .doc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; } .doc h1 { font-size: 1.3rem; margin: 24px 0 8px; } .doc h2 { font-size: 1.1rem; margin: 18px 0 6px; } .doc p { margin-bottom: 8px; } .doc table { border-collapse: collapse; width: 100%; margin: 8px 0 14px; } .doc td { border: 1px solid #c8d1cc; padding: 6px 10px; vertical-align: top; font-size: 16px; } .doc td p { margin: 0; } .doc img { max-width: 100%; border-radius: 6px; cursor: zoom-in; display: block; margin-bottom: 4px; } .doc mark { background: #fff2b3; }
+  .top { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .fin { background: var(--green-soft); border: 1px solid #b6d3c2; border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; } .fin b { font-size: 1.15rem; } .fin .top { margin: 12px 0 0; }
+  #zoom { position: fixed; inset: 0; background: rgba(10,16,16,.92); display: grid; place-items: center; z-index: 50; padding: 20px; cursor: zoom-out; border: 0; width: 100%; } #zoom img { max-width: 100%; max-height: 92vh; }
+  .mob { display: none; }
+  @media (max-width: 900px) {
+    header { padding: 6px 12px; gap: 10px; } header img { height: 36px; } header .ttl { font-size: 1rem; }
+    #desk { grid-template-columns: 1fr; grid-template-rows: 1fr auto; } #desk .pane { display: none; } #desk[data-v=chat] .chat, #desk[data-v=report] .work, #desk[data-v=case] .work { display: flex; grid-row: 1; }
+    .tabs button { display: none; } .tabs { padding: 4px 16px 0; min-height: 30px; }
+    .mob { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--dark); grid-row: 2; } .mob button { background: none; border: 0; color: #b8c6c2; padding: 11px 4px; font-weight: 700; border-top: 3px solid transparent; } .mob button[aria-selected=true] { color: #fff; border-color: var(--gold-light); }
+    .body, .log { padding: 14px; } .doc { padding: 16px; } .row { grid-template-columns: 36px 1fr; } .row em { grid-column: 2; } .who { padding: 8px 14px; } .who svg { width: 34px; height: 34px; } .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; } .chips button { white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <a href="../" aria-label="לדף הפרקטיקום"><img src="../../logo-beit-shamay-school.png" alt="בית שמאי®"></a>
+  <div class="ttl" id="ttl">פרקטיקום לשמאי רכוש</div>
+  <button id="all" type="button" hidden>כל התיקים</button>
+  <button id="out" type="button" hidden>יציאה</button>
+</header>
+<div class="bar" id="bar" hidden><i></i></div>
+<main>
+  <div id="load" class="wrap">טוען...</div>
+
+  <div id="login" class="wrap" hidden>
+    <h1>כניסה לחדר העבודה</h1>
+    <p class="lead">כאן מחכים שבעת התיקים והחונך. קוד הקורס נמצא בשיעורי הפרקטיקום. כבר התחלתם? הזינו את אותה תעודת זהות ואותו מייל, ותמשיכו מאותו מקום.</p>
+    <form class="in" id="f" novalidate>
+      <div class="hp" aria-hidden="true"><label for="website">לא למלא</label><input id="website" tabindex="-1" autocomplete="off"></div>
+      <label for="code" style="margin-top:0">קוד הקורס</label><input id="code" class="ltr" autocomplete="off" maxlength="40">
+      <label for="full_name">שם מלא, כפי שיופיע בתעודה</label><input id="full_name" autocomplete="name" maxlength="120">
+      <label for="id_number">מספר תעודת זהות, יופיע בתעודה</label><input id="id_number" class="ltr" inputmode="numeric" maxlength="9">
+      <label for="email">מייל</label><input id="email" class="ltr" type="email" autocomplete="email">
+      <label class="ck" for="declared"><input id="declared" type="checkbox"><span>קראתי ואני מסכים/ה ל<a href="../../terms/" target="_blank" rel="noopener">תנאי השימוש</a> ול<a href="../../privacy/" target="_blank" rel="noopener">מדיניות הפרטיות</a>. ידוע לי שהחונך הוא בינה מלאכותית, ולא אכתוב בשיחה פרטים של לקוחות.</span></label>
+      <div class="err" id="ferr" role="alert" hidden></div>
+      <button class="btn" id="go" style="width:100%">נכנסים לעבוד</button>
+    </form>
+  </div>
+
+  <div id="home" class="wrap" hidden>
+    <h1 id="hi"></h1>
+    <p class="lead">שבעה תיקים, שבעה דוחות. מומלץ לפי הסדר, ובקצב שלכם. הכול נשמר לבד.</p>
+    <div class="cert" id="cert" hidden><span>השלמתם את כל שבעת התיקים. כל הכבוד!</span><a class="btn gold" id="certa">לתעודה שלי</a></div>
+    <div class="list" id="list"></div>
+  </div>
+
+  <div id="desk" data-v="chat" hidden>
+    <section class="pane chat" aria-label="שיחה עם החונך">
+      <div class="who"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1c2526"/><path d="M10 25a14 14 0 0 1 28 0z" fill="#e8b84b"/><path d="M21 11h6v9h-6z" fill="#c8962a"/><rect x="7" y="25" width="34" height="4" rx="2" fill="#e8b84b"/><path d="M15 31h18v2a9 9 0 0 1-18 0z" fill="#f4efe2"/></svg><div><b>החונך שלך</b><small>חונך דיגיטלי, על בסיס 40 שנות ניסיון בשמאות רכוש</small></div></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="say" id="say"><textarea id="msg" rows="1" maxlength="6000" aria-label="הודעה לחונך" placeholder="כתבו לחונך, או שאלו כל שאלה"></textarea><button class="btn" id="send">שליחה</button></form>
+    </section>
+    <section class="pane work" aria-label="הדוח והתיק">
+      <div class="tabs" role="tablist"><button role="tab" data-v="report" type="button">הדוח שלי</button><button role="tab" data-v="case" type="button">התיק</button><span class="sv" id="sv" aria-live="polite"></span></div>
+      <div class="body" id="report"></div>
+      <div class="body" id="case" hidden></div>
+    </section>
+    <nav class="mob" aria-label="תצוגה"><button type="button" data-v="chat">החונך</button><button type="button" data-v="report">הדוח שלי</button><button type="button" data-v="case">התיק</button></nav>
+  </div>
+</main>
+<button id="zoom" type="button" aria-label="סגירת התמונה" hidden><img alt=""></button>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://www.insure.co.il/api/practicum/', KEY = 'practicum_room', HELP = ' אם זה חוזר, כתבו לנו בוואטסאפ 052-3728828.';
+  var ERR = { code: 'קוד הקורס אינו נכון. הוא נמצא בשיעורי הפרקטיקום.', full_name: 'חסר שם מלא.', id_number: 'מספר תעודת הזהות אינו תקין.', email: 'כתובת המייל אינה תקינה.', declared: 'צריך לאשר את התנאים.' };
+  var A = null, C = null, busy = false, wide = matchMedia('(min-width: 901px)'), work = 'report';
+  function $(i) { return document.getElementById(i); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+  function q(o) { return Object.keys(o).map(function (k) { return k + '=' + encodeURIComponent(o[k]); }).join('&'); }
+  function url(p, o) { return API + p + '?' + q(Object.assign({ s: A.s, t: A.t }, o || {})); }
+  function post(p, b) { return fetch(API + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }); }
+  function keep(v) { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch (e) {} }
+  function screen(id) { ['load', 'login', 'home', 'desk'].forEach(function (x) { $(x).hidden = x !== id; }); $('all').hidden = id !== 'desk'; $('out').hidden = id !== 'home'; $('bar').hidden = id !== 'desk'; document.body.style.height = id === 'desk' ? '100dvh' : ''; if (id !== 'desk') { $('ttl').textContent = 'פרקטיקום לשמאי רכוש'; scrollTo(0, 0); } }
+  function trouble(t) { $('load').textContent = t; screen('load'); }
+
+  // ---- כניסה
+  $('f').addEventListener('submit', function (ev) {
+    ev.preventDefault(); var b = { website: $('website').value, declared: $('declared').checked }, go = $('go'), er = $('ferr'); er.hidden = true;
+    ['code', 'full_name', 'id_number', 'email'].forEach(function (k) { b[k] = $(k).value.trim(); });
+    go.disabled = true;
+    post('enter', b).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (r) {
+      if (!r.ok) { er.textContent = ERR[r.j.field] || 'הכניסה לא הצליחה.' + HELP; er.hidden = false; if (r.j.field) $(r.j.field).focus(); return; }
+      A = { s: r.j.s, t: r.j.t }; keep(A); return home();
+    }).catch(function () { er.textContent = 'אין חיבור. נסו שוב.' + HELP; er.hidden = false; }).then(function () { go.disabled = false; });
+  });
+  $('out').onclick = function () { keep(null); A = null; screen('login'); };
+  $('all').onclick = function () { flush().then(home); };
+
+  // ---- כל התיקים
+  function home() {
+    history.replaceState(null, '', location.pathname);
+    return fetch(url('me')).then(function (r) { if (r.status === 404) { keep(null); A = null; screen('login'); return; } if (!r.ok) throw 0; return r.json().then(function (j) {
+      $('hi').textContent = 'שלום, ' + j.name; $('cert').hidden = !j.certificate; if (j.certificate) $('certa').href = '../certificate/?t=' + encodeURIComponent(j.certificate);
+      var l = $('list'); l.textContent = '';
+      j.cases.forEach(function (c) {
+        var b = el('button', 'row' + (c.done ? ' done' : '')); b.type = 'button'; var d = el('div'); d.appendChild(el('b', '', c.title)); d.appendChild(el('span', '', c.blurb));
+        b.appendChild(el('div', 'no', String(c.n))); b.appendChild(d); b.appendChild(el('em', '', c.done ? 'הושלם ✓' : c.started || c.ok ? c.ok + ' מתוך ' + c.total + ' כותרות' : 'פותחים את התיק'));
+        b.onclick = function () { open(c.n); }; l.appendChild(b);
+      });
+      screen('home');
+    }); }).catch(function () { trouble('לא הצלחנו לטעון. רעננו את הדף.' + HELP); });
+  }
+
+  // ---- תיק
+  function open(n) {
+    trouble('פותח את התיק...');
+    fetch(url('case', { n: n })).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      C = j; C.dirty = {}; history.replaceState(null, '', '#' + n); $('ttl').textContent = 'תיק ' + n + ': ' + C.title;
+      var log = $('log'); log.textContent = ''; C.messages.forEach(function (m) { say(m.r, m.t); });
+      drawReport(); drawCase(); chips(); work = C.messages.length > 1 ? 'report' : 'case'; view(wide.matches ? work : 'chat'); progress(); screen('desk'); log.scrollTop = log.scrollHeight; if (wide.matches) $('msg').focus();
+    }).catch(function () { trouble('התיק לא נפתח. רעננו את הדף.' + HELP); });
+  }
+  function view(v) { if (v !== 'chat') work = v; $('desk').dataset.v = v; $('report').hidden = work !== 'report'; $('case').hidden = work !== 'case'; document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.v === work); }); document.querySelectorAll('.mob button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.v === v); }); if (v !== 'chat') sizeAll(); else $('log').scrollTop = $('log').scrollHeight; }
+  document.querySelectorAll('.tabs button, .mob button').forEach(function (b) { b.onclick = function () { view(b.dataset.v); }; });
+  function progress() { var k = C.sections.filter(function (s) { return s.ok; }).length; $('bar').firstElementChild.style.width = (100 * k / C.sections.length) + '%'; $('bar').title = k + ' מתוך ' + C.sections.length + ' כותרות'; }
+
+  // ---- השיחה
+  function rich(box, t) {
+    box.textContent = ''; var ul = null;
+    function inline(p, s) { s.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)<]+[^\s)<.,:;])/).forEach(function (x) { if (!x) return; if (/^\*\*/.test(x)) p.appendChild(el('b', '', x.slice(2, -2))); else if (/^https?:/.test(x)) { var a = el('a', '', x.replace(/^https?:\/\//, '')); a.href = x; a.target = '_blank'; a.rel = 'noopener'; a.dir = 'ltr'; p.appendChild(a); } else p.appendChild(document.createTextNode(x)); }); }
+    t.split('\n').forEach(function (l) { l = l.trim(); if (!l) { ul = null; return; } var li = /^[-•]\s+(.*)/.exec(l); if (li) { if (!ul) { ul = el('ul'); box.appendChild(ul); } var e = el('li'); inline(e, li[1]); ul.appendChild(e); } else { ul = null; var p = el('p'); inline(p, l.replace(/^#+\s*/, '')); box.appendChild(p); } });
+  }
+  function say(r, t) { var m = el('div', 'm ' + r); if (r === 'a') rich(m, t); else m.textContent = t; $('log').appendChild(m); return m; }
+  function near() { var l = $('log'); return l.scrollHeight - l.scrollTop - l.clientHeight < 140; }
+  function down(f) { if (f) $('log').scrollTop = $('log').scrollHeight; }
+  function chips() { var c = $('chips'); c.textContent = ''; ['מה עושים עכשיו?', 'תסתכל על מה שכתבתי', 'אני תקוע, תעזור לי', 'תן לי דוגמה'].forEach(function (t) { var b = el('button', '', t); b.type = 'button'; b.onclick = function () { send(t); }; c.appendChild(b); }); }
+  var ta = $('msg');
+  function grow() { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, 190) + 'px'; }
+  ta.addEventListener('input', grow);
+  ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && wide.matches) { e.preventDefault(); $('say').requestSubmit(); } });
+  $('say').addEventListener('submit', function (e) { e.preventDefault(); var t = ta.value.trim(); if (t && send(t)) { ta.value = ''; grow(); } });
+
+  function send(t) {
+    if (busy) return false; busy = true; $('send').disabled = true;
+    if (!wide.matches) view('chat');
+    var mine = C; say('u', t); var out = el('div', 'm a'); var dots = el('span', 'dots'); dots.innerHTML = '<i></i><i></i><i></i>'; out.appendChild(dots); $('log').appendChild(out); down(true);
+    var text = '', bad = '', ended = false, paint = 0;
+    function draw() { paint = 0; var f = near(); rich(out, text); down(f); }
+    function on(ev) {
+      if (ev.d) { text += ev.d; if (!paint) paint = requestAnimationFrame(draw); }
+      else if (ev.sec && mine === C) { var s = C.sections[ev.sec.i], was = s.ok; s.text = ev.sec.text; s.ok = ev.sec.ok; delete C.dirty[ev.sec.i]; drawSec(ev.sec.i, true); progress(); if (s.ok && !was) { openNext(ev.sec.i); var n = el('div', 'm s', '✓ ' + s.h + ': גמור'); var f = near(); $('log').insertBefore(n, out); down(f); } }
+      else if (ev.finished && mine === C) { C.done = true; C.cert = ev.certificate; drawReport(); }
+      else if (ev.err) bad = ev.err; else if (ev.end) ended = true;
+    }
+    flush().then(function () { return post('chat', { s: A.s, t: A.t, n: mine.n, message: t }); }).then(function (r) {
+      if (r.status === 429) { bad = 'max'; return; } if (!r.ok || !r.body) throw 0;
+      var rd = r.body.getReader(), dec = new TextDecoder(), buf = '';
+      return (function next() { return rd.read().then(function (x) { buf += dec.decode(x.value || new Uint8Array(), { stream: !x.done }); var L = buf.split('\n'); buf = L.pop(); L.forEach(function (l) { if (l) on(JSON.parse(l)); }); if (!x.done) return next(); }); })();
+    }).catch(function () { bad = bad || 'net'; }).then(function () {
+      if (paint) cancelAnimationFrame(paint); if (text) draw();
+      if (!ended) { var p = el('p', 'err', bad === 'max' ? 'הגעתם למכסת ההודעות של היום. הדוח שמור, וממשיכים מחר.' : 'השיחה נקטעה. מה שכתבתם שמור. שלחו שוב.'); if (!text) out.textContent = ''; out.appendChild(p); if (!text && bad !== 'max' && !ta.value) { ta.value = t; grow(); } down(true); }
+      busy = false; $('send').disabled = false; if (wide.matches) ta.focus();
+    });
+    return true;
+  }
+
+  // ---- הדוח
+  var timer = 0, saving = Promise.resolve();
+  function mark(i, t) { C.sections[i].text = t; C.dirty[i] = 1; $('sv').textContent = 'שומר...'; clearTimeout(timer); timer = setTimeout(flush, 900); }
+  function flush() {
+    clearTimeout(timer); if (!C) return Promise.resolve(); var c = C, ks = Object.keys(c.dirty); if (!ks.length) return saving; c.dirty = {};
+    saving = Promise.all(ks.map(function (k) { return post('save', { s: A.s, t: A.t, n: c.n, i: +k, text: c.sections[k].text }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { if (c.sections[k].ok !== j.ok && !c.dirty[k]) { c.sections[k].ok = j.ok; if (c === C) { state(+k); progress(); } } }).catch(function () { c.dirty[k] = 1; throw 0; }); })).then(function () { $('sv').textContent = 'נשמר'; }).catch(function () { $('sv').textContent = 'לא נשמר. בודק שוב...'; clearTimeout(timer); timer = setTimeout(flush, 5000); });
+    return saving;
+  }
+  addEventListener('beforeunload', function (e) { if (C && Object.keys(C.dirty).length) { flush(); e.preventDefault(); } });
+  function cells(l) { return l.trim().replace(/^\|(.*)\|$/, '$1').split('|').map(function (x) { return x.trim(); }); }
+  function parse(s) { var rows = [], notes = []; s.text.split('\n').forEach(function (l) { if (l.indexOf('|') >= 0) { if (l.replace(/[\s|]/g, '')) rows.push(cells(l)); } else notes.push(l); }); (s.pre || []).forEach(function (p, k) { if (!rows.some(function (r) { return r[0] === p; })) rows.splice(Math.min(k, rows.length), 0, [p]); }); while (rows.length < 3) rows.push([]); return { rows: rows, notes: notes.join('\n').trim() }; }
+  function fit(t) { t.style.height = '0'; t.style.height = Math.max(t.scrollHeight, t.dataset.min | 0) + 'px'; }
+  function sizeAll() { document.querySelectorAll('#report textarea').forEach(function (t) { if (t.offsetParent) fit(t); }); }
+  function state(i) { var s = C.sections[i], b = $('sec' + i); if (b) b.className = 'sec' + (s.ok ? ' ok' : s.text.trim() ? ' wip' : ''); }
+  function openNext(i) { for (var k = 1; k <= C.sections.length; k++) { var n = (i + k) % C.sections.length; if (!C.sections[n].ok) { C.sections[i].open = false; C.sections[n].open = true; drawSec(i); drawSec(n); return; } } }
+  function drawSec(i, flash) {
+    var s = C.sections[i], old = $('sec' + i), b = el('div'); b.id = 'sec' + i; if (flash) s.open = true;
+    var h = el('button'); h.type = 'button'; h.setAttribute('aria-expanded', !!s.open); h.appendChild(el('span', 'st')); h.appendChild(el('span', '', (i + 1) + '. ' + s.h)); h.onclick = function () { s.open = !s.open; drawSec(i); }; b.appendChild(h);
+    if (s.open) {
+      var n = el('div', 'in'); n.appendChild(el('p', 'g', s.guide));
+      if (s.cols) {
+        var p = parse(s), w = el('div', 'tb'), t = el('table'), tr = el('tr'); s.cols.forEach(function (c) { var h1 = el('th', '', c); h1.style.width = /^מס/.test(c) ? '54px' : /₪/.test(c) ? '16%' : ''; tr.appendChild(h1); }); t.appendChild(tr);
+        var nt = el('textarea'); nt.dataset.min = 64; nt.value = p.notes; nt.placeholder = 'הערות לטבלה'; nt.setAttribute('aria-label', 'הערות לטבלה');
+        var out = function () { var L = []; t.querySelectorAll('tr').forEach(function (r, k) { if (!k) return; var v = [].map.call(r.querySelectorAll('textarea'), function (x) { return x.value.replace(/\s*\n\s*/g, ' ').replace(/\|/g, '/').trim(); }); if (v.slice(r.dataset.pre ? 1 : 0).join('')) L.push(v.join(' | ')); }); if (nt.value.trim()) L.push(nt.value.replace(/\|/g, '/').trim()); mark(i, L.join('\n')); state(i); };
+        var add = function (r) { var e = el('tr'); if (s.pre && s.pre.indexOf(r[0]) >= 0) e.dataset.pre = 1; s.cols.forEach(function (c, k) { var d = el('td'), x = el('textarea'); x.dataset.min = 40; x.rows = 1; x.value = r[k] || ''; x.setAttribute('aria-label', c); if (e.dataset.pre && !k) x.readOnly = true; x.oninput = function () { fit(x); out(); }; d.appendChild(x); e.appendChild(d); }); t.appendChild(e); };
+        p.rows.forEach(add); nt.oninput = function () { fit(nt); out(); }; w.appendChild(t); n.appendChild(w);
+        if (!s.pre) { var m = el('button', 'lnk', '+ עוד שורה'); m.type = 'button'; m.onclick = function () { add([]); sizeAll(); t.lastChild.querySelector('textarea').focus(); }; n.appendChild(m); }
+        n.appendChild(nt);
+      } else { var x = el('textarea'); x.dataset.min = 110; x.value = s.text; x.maxLength = 12000; x.placeholder = 'כתבו כאן, או כתבו לחונך והוא יעביר לדוח'; x.setAttribute('aria-label', s.h); x.oninput = function () { fit(x); mark(i, x.value); state(i); }; n.appendChild(x); }
+      var a = el('div', 'act'), c = el('button', 'btn', 'תסתכל על זה איתי'); c.type = 'button'; c.onclick = function () { send('כתבתי משהו בכותרת "' + s.h + '". תסתכל עליה איתי ותגיד לי מה דעתך.'); }; a.appendChild(c);
+      if (s.tool) { var l = el('a', 'btn ghost', 'פתיחת ' + s.tool.name); l.href = s.tool.url; l.target = '_blank'; l.rel = 'noopener'; a.appendChild(l); a.appendChild(dl('הורדת התמונות', 'photos')); }
+      n.appendChild(a); b.appendChild(n);
+    }
+    old ? old.replaceWith(b) : $('report').appendChild(b); state(i); if (flash) b.classList.add('flash'); b.querySelectorAll('textarea').forEach(function (t) { if (t.offsetParent) fit(t); });
+  }
+  function dl(t, p, gold) { var a = el('a', 'btn ' + (gold ? 'gold' : 'ghost'), t); a.href = url(p, { n: C.n }); if (p === 'report') a.onclick = function (e) { if (Object.keys(C.dirty).length) { e.preventDefault(); flush().then(function () { location.href = a.href; }); } }; return a; }
+  function drawReport() {
+    var r = $('report'); r.textContent = '';
+    if (C.done) { var f = el('div', 'fin'); f.appendChild(el('b', '', 'התיק הושלם. הדוח שלך מוכן.')); var t = el('div', 'top'); t.appendChild(dl('הורדת הדוח ב-Word', 'report', true)); t.appendChild(dl('השומה המקורית, להשוואה', 'sample')); if (C.cert) { var k = el('a', 'btn', 'לתעודה שלי'); k.href = '../certificate/?t=' + encodeURIComponent(C.cert); t.appendChild(k); } else if (C.n < 7) { var nx = el('button', 'btn', 'לתיק הבא'); nx.type = 'button'; nx.onclick = function () { flush().then(function () { open(C.n + 1); }); }; t.appendChild(nx); } f.appendChild(t); r.appendChild(f); }
+    else { var d = el('div', 'top'); d.appendChild(dl('הורדת הדוח ב-Word', 'report')); r.appendChild(d); }
+    var first = C.sections.findIndex(function (s) { return !s.ok; }); C.sections.forEach(function (s, i) { s.open = i === first; drawSec(i); }); progress();
+  }
+  function drawCase() {
+    var c = $('case'); c.textContent = ''; var t = el('div', 'top'); t.appendChild(dl('הורדת התמונות', 'photos')); c.appendChild(t);
+    var d = el('div', 'doc'); d.innerHTML = C.html; d.querySelectorAll('img').forEach(function (m) { var i = +m.dataset.i; m.loading = 'lazy'; m.alt = C.photos[i - 1] || 'תמונה מהתיק'; m.src = url('photo', { n: C.n, i: i }); m.tabIndex = 0; m.onclick = function () { var z = $('zoom'); z.firstElementChild.src = m.src; z.hidden = false; z.focus(); }; m.onkeydown = function (e) { if (e.key === 'Enter') m.onclick(); }; }); c.appendChild(d); c.scrollTop = 0;
+  }
+  $('zoom').onclick = function () { $('zoom').hidden = true; };
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') $('zoom').hidden = true; });
+
+  var p = new URLSearchParams(location.search), h = +location.hash.slice(1);
+  if (p.get('s') && p.get('t')) { A = { s: p.get('s'), t: p.get('t') }; keep(A); } else { try { A = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} }
+  if (!A || !A.s) { A = null; screen('login'); } else if (h >= 1 && h <= 7) open(h); else home();
+})();
+</script>
+</body>
+</html>
