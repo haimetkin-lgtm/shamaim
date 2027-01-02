@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>החונך של הפרקטיקום מציג את עצמו</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: transparent; }
+  body { font-family: 'Assistant', Arial, sans-serif; color: #22302f; overflow: hidden; }
+  .card { background: #fff; border: 1px solid #dbe2de; border-radius: 16px; height: 100%; display: grid; grid-template-columns: 42% 1fr; align-items: end; overflow: hidden; }
+  .fig { background: #e9f0ec; height: 100%; display: flex; align-items: flex-end; justify-content: center; border: 0; padding: 14px 4px 0; cursor: pointer; width: 100%; min-width: 0; }
+  svg { width: 100%; max-width: 250px; height: auto; max-height: 100%; display: block; overflow: visible; }
+  .txt { padding: 18px 20px; align-self: center; min-width: 0; }
+  .txt h2 { font-size: 20px; font-weight: 800; line-height: 1.25; } .txt small { color: #56645f; font-size: 14px; display: block; margin-bottom: 10px; }
+  #say { font-size: 17.5px; line-height: 1.5; min-height: 7.5em; } #say span { color: #a9b5b0; transition: color .2s; } #say span.on { color: #22302f; }
+  .go { margin-top: 12px; background: #2f6f4f; color: #fff; border: 0; border-radius: 9px; font: 700 17px 'Assistant', Arial, sans-serif; padding: 10px 20px; cursor: pointer; } .go:hover { background: #25593f; }
+  :focus-visible { outline: 3px solid #e8b84b; outline-offset: -3px; }
+  @media (max-width: 430px) { .card { grid-template-columns: 1fr; grid-template-rows: 46% 1fr; } .fig { padding-top: 8px; } svg { height: 100%; width: auto; } .txt { padding: 12px 16px; } #say { font-size: 16.5px; min-height: 0; } }
+  /* תנועה */
+  .g { transform-box: view-box; }
+  #body { animation: breath 4.2s ease-in-out infinite; transform-origin: 150px 330px; } @keyframes breath { 50% { transform: translateY(2px) scaleY(.994); } }
+  #head { animation: nod 6.5s ease-in-out infinite; transform-origin: 150px 196px; } @keyframes nod { 0%,100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.6deg) translateY(1px); } }
+  .talk #head { animation-duration: 2.3s; }
+  .lid { transform: scaleY(0); transform-origin: 50% 112px; animation: blink 4.7s infinite; } @keyframes blink { 0%,94%,100% { transform: scaleY(0); } 96.5% { transform: scaleY(1); } }
+  #arm { transform-origin: 78px 252px; transform: rotate(0deg); transition: transform .5s; } .wave #arm { animation: wave 1.1s ease-in-out 3; } @keyframes wave { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-16deg); } }
+  #brow { transition: transform .15s; }
+  @media (prefers-reduced-motion: reduce) { #body, #head, .lid, .wave #arm { animation: none; } }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <button class="fig" id="fig" type="button" aria-label="השמעת ההיכרות עם החונך">
+  <svg viewBox="0 0 300 380" aria-hidden="true">
+    <g id="arm">
+      <path d="M84 262 C58 252 40 222 44 184" fill="none" stroke="#24433a" stroke-width="31" stroke-linecap="round"/>
+      <path d="M44 192 L44 180" stroke="#f4efe2" stroke-width="31" stroke-linecap="butt"/>
+      <g fill="#e9b48f"><path d="M29 180 v-22 q0 -9 15 -9 q15 0 15 9 v22 z"/><rect x="29" y="128" width="7.6" height="32" rx="3.8"/><rect x="37" y="121" width="7.6" height="38" rx="3.8"/><rect x="45" y="123" width="7.6" height="36" rx="3.8"/><rect x="53" y="130" width="7" height="30" rx="3.5"/><path d="M57 168 q13 -4 15 -17 q1 -6 -4 -6 q-4 0 -5 6 q-2 6 -8 8 z"/></g>
+    </g>
+    <g id="body">
+      <path d="M62 380 C60 300 74 246 116 232 L184 232 C226 246 240 300 238 380 Z" fill="#24433a"/>
+      <path d="M118 230 L150 282 L182 230 L172 216 L128 216 Z" fill="#f4efe2"/>
+      <path d="M150 262 l-9 -12 9 -9 9 9 z M143 262 h14 l7 62 -14 15 -14 -15 z" fill="#c8962a"/>
+      <path d="M117 231 L100 262 L128 290 L150 380 L96 380 C88 330 92 262 117 231 Z" fill="#1b342d"/><path d="M183 231 L200 262 L172 290 L150 380 L204 380 C212 330 208 262 183 231 Z" fill="#1b342d"/>
+      <g transform="rotate(7 218 330)"><rect x="174" y="288" width="84" height="100" rx="6" fill="#a8743a"/><rect x="181" y="298" width="70" height="90" rx="2" fill="#fff"/><rect x="201" y="282" width="30" height="13" rx="4" fill="#7d8b86"/><path d="M190 314 h50 M190 327 h42 M190 340 h50 M190 353 h34" stroke="#b9c6c0" stroke-width="4" stroke-linecap="round"/><path d="M190 366 l6 6 12 -13" fill="none" stroke="#2f6f4f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <path d="M232 262 C250 282 254 312 240 336" fill="none" stroke="#24433a" stroke-width="31" stroke-linecap="round"/>
+      <ellipse cx="238" cy="344" rx="17" ry="14" fill="#e9b48f"/><path d="M224 340 h22 M224 347 h21" stroke="#cf9570" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="head">
+      <path d="M132 196 h36 v28 q-18 16 -36 0 z" fill="#d99f78"/>
+      <ellipse cx="90" cy="128" rx="11" ry="15" fill="#e0a780"/><ellipse cx="210" cy="128" rx="11" ry="15" fill="#e0a780"/>
+      <path d="M93 98 h114 v46 c0 40 -24 66 -57 66 s-57 -26 -57 -66 z" fill="#efbd99"/>
+      <path d="M92 104 q-4 22 1 38 q9 -8 10 -34 z M208 104 q4 22 -1 38 q-9 -8 -10 -34 z" fill="#dfe3e1"/>
+      <path d="M93 138 c0 50 22 86 57 86 s57 -36 57 -86 c-4 14 -14 20 -25 19 c-11 -6 -21 -6 -32 -1 c-11 -5 -21 -5 -32 1 c-11 1 -21 -5 -25 -19 z" fill="#eef0ee"/>
+      <path d="M104 172 q8 26 30 40 M196 172 q-8 26 -30 40 M122 196 q8 12 18 18 M178 196 q-8 12 -18 18" fill="none" stroke="#d3d9d6" stroke-width="3" stroke-linecap="round"/>
+      <ellipse id="mouth" cx="150" cy="177" rx="15" ry="2.5" fill="#7a2f2a"/><path id="tongue" d="M140 180 q10 6 20 0" fill="none" stroke="#d6786c" stroke-width="0" stroke-linecap="round"/>
+      <path d="M150 160 c-9 -7 -25 -6 -36 7 c10 6 27 7 36 1 c9 6 26 5 36 -1 c-11 -13 -27 -14 -36 -7 z" fill="#fff"/><path d="M150 160 v9" stroke="#dfe4e1" stroke-width="2"/>
+      <path d="M150 122 q-12 24 -7 30 q7 5 14 0 q5 -6 -7 -30 z" fill="#e3a983"/>
+      <g fill="#fff"><ellipse cx="123" cy="121" rx="12" ry="11"/><ellipse cx="177" cy="121" rx="12" ry="11"/></g>
+      <g id="eyes"><circle cx="124" cy="122" r="5.6" fill="#33423d"/><circle cx="176" cy="122" r="5.6" fill="#33423d"/><circle cx="126" cy="120" r="1.8" fill="#fff"/><circle cx="178" cy="120" r="1.8" fill="#fff"/></g>
+      <g class="lid" fill="#e6b08a"><ellipse cx="123" cy="121" rx="13" ry="12"/><ellipse cx="177" cy="121" rx="13" ry="12"/></g>
+      <g fill="none" stroke="#33423d" stroke-width="3.6"><rect x="104" y="106" width="39" height="30" rx="12"/><rect x="157" y="106" width="39" height="30" rx="12"/><path d="M143 119 q7 -5 14 0 M104 118 l-12 -4 M196 118 l12 -4"/></g>
+      <path id="brow" d="M108 99 q14 -8 30 -1 M162 98 q16 -7 30 1" fill="none" stroke="#e4e8e6" stroke-width="7" stroke-linecap="round"/>
+      <path d="M84 92 C84 44 112 22 150 22 C188 22 216 44 216 92 Z" fill="#e8b84b"/><path d="M137 17 h26 q5 0 5 6 v60 h-36 v-60 q0 -6 5 -6 z" fill="#d6a234"/><path d="M104 84 C104 60 112 44 122 36 M196 84 C196 60 188 44 178 36" fill="none" stroke="#d6a234" stroke-width="5" stroke-linecap="round"/><path d="M74 88 q76 -16 152 0 q5 1 4 7 q-1 6 -7 5 q-73 -14 -146 0 q-6 1 -7 -5 q-1 -6 4 -7 z" fill="#f0c763"/>
+    </g>
+  </svg></button>
+  <div class="txt">
+    <h2>נעים להכיר, אני החונך שלך</h2><small>חונך דיגיטלי, בינה מלאכותית</small>
+    <p id="say"></p>
+    <button class="go" id="go" type="button">לשמוע אותי</button>
+  </div>
+</div>
+<audio id="au" src="shalom.mp3" preload="none"></audio>
+<script>
+(function () {
+  'use strict';
+  var T = ['שלום לך!', 'אני החונך והמאמן האישי והצמוד שלך, לכל הסטאז\'.', 'אלווה, אדריך, אסביר ואלמד אותך.', 'אני מביא איתי 40 שנות ניסיון בשמאות רכוש, ואותן אעביר אליך.', 'בית שמאי, רמה אחת מעל כולם.', 'ללמוד מהטובים ביותר, כדי להיות הטוב ביותר.'];
+  var AT = [0, 1.1, 6.15, 9.8, 16.4, 19.6]; // תחילת כל משפט בהקלטה, בשניות
+  var $ = function (i) { return document.getElementById(i); }, au = $('au'), card = $('card'), mouth = $('mouth'), tongue = $('tongue'), brow = $('brow'), eyes = $('eyes'), ctx, an, buf, raf = 0, lv = 0;
+  var sp = T.map(function (t) { var s = document.createElement('span'); s.textContent = t + ' '; s.className = 'on'; $('say').appendChild(s); return s; });
+  function shape(v) { lv += (v - lv) * .45; mouth.setAttribute('ry', (2.5 + lv * 12).toFixed(1)); mouth.setAttribute('rx', (15 - lv * 4).toFixed(1)); tongue.setAttribute('stroke-width', lv > .3 ? 4 : 0); brow.style.transform = 'translateY(' + (-lv * 3).toFixed(1) + 'px)'; }
+  function frame() {
+    an.getByteTimeDomainData(buf); var s = 0; for (var i = 0; i < buf.length; i++) { var x = (buf[i] - 128) / 128; s += x * x; }
+    shape(Math.min(1, Math.sqrt(s / buf.length) * 5.5)); var t = au.currentTime; sp.forEach(function (e, k) { e.className = t >= AT[k] ? 'on' : ''; });
+    raf = requestAnimationFrame(frame);
+  }
+  function wave() { card.classList.remove('wave'); void card.offsetWidth; card.classList.add('wave'); }
+  function stop() { cancelAnimationFrame(raf); card.classList.remove('talk'); lv = 0; shape(0); sp.forEach(function (e) { e.className = 'on'; }); $('go').textContent = 'לשמוע שוב'; }
+  function play() {
+    if (!au.paused) { au.pause(); return; }
+    if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 1024; buf = new Uint8Array(an.fftSize); ctx.createMediaElementSource(au).connect(an); an.connect(ctx.destination); }
+    ctx.resume(); if (au.ended) au.currentTime = 0;
+    au.play().then(function () { card.classList.add('talk'); wave(); $('go').textContent = 'עצירה'; frame(); }).catch(function () { $('go').textContent = 'לנסות שוב'; });
+  }
+  au.onpause = au.onended = stop; $('go').onclick = $('fig').onclick = play;
+  setTimeout(wave, 900);
+  addEventListener('pointermove', function (e) { var r = $('fig').getBoundingClientRect(), x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / 300)), y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 3) / 300)); eyes.setAttribute('transform', 'translate(' + (x * 3.4).toFixed(1) + ' ' + (y * 2.4).toFixed(1) + ')'); });
+})();
+</script>
+</body>
+</html>
